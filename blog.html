@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --navy: #162443; --navy-dark: #0d1a33; --navy-mid: #1e3059; --gold: #c9a84c; --white: #ffffff; --light-gray: #f5f5f5; --text-dark: #2c2c2c; --text-mid: #555; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', Arial, sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .navbar-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 110px; gap: 16px; }
+    .logo-wrap { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .logo-wrap img { height: 82px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; list-style: none; flex: 1; justify-content: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a, .nav-links > li > span { display: block; padding: 24px 14px; color: var(--white); text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .nav-links > li > a:hover, .nav-links > li > span:hover, .nav-links > li > a.active { color: var(--gold); }
+    .nav-links > li > span::after, .nav-links > li.has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-dark); min-width: 220px; z-index: 200; border-top: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .dropdown-menu a { display: block; padding: 12px 20px; color: var(--white); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .dropdown-menu a:hover { background: var(--navy-mid); color: var(--gold); }
+    .nav-links > li:hover .dropdown-menu { display: block; }
+    .btn-consult { flex-shrink: 0; background: transparent; color: var(--white); border: 2px solid var(--white); padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .btn-consult:hover { background: var(--white); color: var(--navy); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+    .page-hero { background: var(--navy); color: var(--white); padding: 64px 32px; text-align: center; }
+    .page-hero h1 { font-size: 36px; font-weight: 700; letter-spacing: 0.04em; font-family: 'Lato', sans-serif; margin-bottom: 12px; }
+    .page-hero p { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 600px; margin: 0 auto; }
+    .page-content { max-width: 1100px; margin: 0 auto; padding: 64px 32px; }
+    .gold-divider { width: 60px; height: 3px; background: var(--gold); margin: 16px auto 0; }
+    .footer { background: var(--navy-dark); color: var(--white); padding: 48px 32px 24px; }
+    .footer-top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; }
+    .footer-nav li { position: relative; }
+    .footer-nav li:not(:last-child)::after { content: '|'; padding: 0 8px; color: rgba(255,255,255,0.3); }
+    .footer-nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
+    .footer-login:hover { color: var(--white); }
+    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
+      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .hamburger { display: flex; }
+      .navbar-inner { position: relative; }
+      .page-hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+<style>.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}@media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,1fr);}}@media(max-width:600px){.blog-grid{grid-template-columns:1fr;}}.blog-card{background:var(--white);border:1px solid #e5e5e5;transition:box-shadow 0.2s,transform 0.2s;}.blog-card:hover{box-shadow:0 8px 32px rgba(22,36,67,0.12);transform:translateY(-2px);}.blog-card-body{padding:24px;}.blog-cat{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);font-family:"Lato",sans-serif;margin-bottom:8px;}.blog-title{font-family:"Lato",sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.4;}.blog-date{font-size:11px;color:var(--text-mid);margin-bottom:12px;}.blog-excerpt{font-size:13px;color:var(--text-mid);line-height:1.7;}.blog-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}.filter-btn{padding:8px 16px;border:1px solid #ddd;background:none;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;font-family:"Lato",sans-serif;color:var(--text-mid);transition:all 0.2s;}.filter-btn:hover,.filter-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy);}</style>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo-wrap"><img src="img/logo.png" alt="VeAssis Logo"></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li class="has-dropdown"><span>Certifications</span>
+        <div class="dropdown-menu">
+          <a href="diversity-certifications.html">Diversity Certifications</a>
+          <a href="professional-certifications.html">Professional Certifications</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="about-us.html">About Us</a>
+        <div class="dropdown-menu">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="company-presentation.html">Company Presentation</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="book-online.html">Book Individual Services</a>
+          <a href="#">Get DBE Sub List</a>
+          <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
+          <a href="#">DBE Pre-Award Service</a>
+          <a href="#">DEI &amp; Supplier Diversity Services</a>
+        </div>
+      </li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li class="has-dropdown"><a href="contact.html">Contact</a>
+        <div class="dropdown-menu">
+          <a href="careers.html">Careers</a>
+          <a href="#">QR Code</a>
+        </div>
+      </li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+    </ul>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <h1>BLOG</h1>
+  <div class="gold-divider"></div>
+  <p>Insights, tips, and news from the VeAssis team</p>
+</section>
+
+<div class="page-content">
+  <div class="blog-filter">
+    <button class="filter-btn active">All Posts</button>
+    <button class="filter-btn">Administrative Tips</button>
+    <button class="filter-btn">Productivity</button>
+    <button class="filter-btn">VeAssis Services</button>
+    <button class="filter-btn">Industry Insights</button>
+    <button class="filter-btn">Professional Development</button>
+    <button class="filter-btn">Technology & Tools</button>
+    <button class="filter-btn">Government Contracting</button>
+  </div>
+
+  <div class="blog-grid">
+
+    <a href="blog-post-change-management.html" class="blog-card" style="text-decoration:none;color:inherit;">
+      <div style="height:180px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="https://static.wixstatic.com/media/bd8f59_4e54cd7a1f1348ceb18c7aa6aef383c1~mv2.png/v1/fill/w_300,h_150,al_c,q_85,enc_avif,quality_auto/Change%20Management.png" alt="Change Management for Technology Adoption" style="height:170px;width:auto;object-fit:contain;">
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-cat">Change Management</div>
+        <div class="blog-title">Change Management for Technology Adoption: Mastering the People Side</div>
+        <div class="blog-date">January 29, 2026 · Stephanie Lane</div>
+        <div class="blog-excerpt">Successful tech adoption isn't just about the software—it's about bringing your people along for the journey.</div>
+      </div>
+    </a>
+
+    <a href="blog-post-inbox-calendar-reset.html" class="blog-card" style="text-decoration:none;color:inherit;">
+      <div style="height:180px;background:linear-gradient(135deg,#1a2d4a,var(--navy));display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="https://static.wixstatic.com/media/bd8f59_0a5d9b39d2af406e917c89382a5caa37~mv2.png/v1/fill/w_300,h_150,al_c,q_85,enc_avif,quality_auto/Inbox%20Reset.png" alt="Year-End Inbox & Calendar Reset" style="height:160px;width:auto;object-fit:contain;">
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-cat">Productivity</div>
+        <div class="blog-title">Year-End Inbox &amp; Calendar Reset for Busy Leaders</div>
+        <div class="blog-date">December 1, 2025 · Stephanie Lane</div>
+        <div class="blog-excerpt">Take control of your inbox and calendar before the new year hits with these proven strategies.</div>
+      </div>
+    </a>
+
+    <div class="blog-card">
+      <div style="height:180px;background:linear-gradient(135deg,#0f1e3a,var(--navy-mid));display:flex;align-items:center;justify-content:center;">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M10 42L22 30l10 10 18-22" stroke="rgba(201,168,76,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-cat">Business Efficiency</div>
+        <div class="blog-title">VeAssis Year-End Business Cleanup – December 2025</div>
+        <div class="blog-date">December 1, 2025 · dlane40</div>
+        <div class="blog-excerpt">A practical guide to wrapping up the year efficiently so you can start 2026 strong.</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div style="height:180px;background:linear-gradient(135deg,var(--navy-mid),#162443);display:flex;align-items:center;justify-content:center;">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/><path d="M30 20v10l8 8" stroke="rgba(201,168,76,0.8)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-cat">Business Organization</div>
+        <div class="blog-title">Start 2026 with a Clean Slate: VeAssis Year-End Business Cleanup</div>
+        <div class="blog-date">December 1, 2025 · dlane40</div>
+        <div class="blog-excerpt">Discover the key steps to organizing your business documents, processes, and contacts before the new year.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:64px;background:var(--navy);padding:48px;text-align:center;color:var(--white);">
+    <h3 style="font-family:'Lato',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;">Subscribe to Our Blog</h3>
+    <p style="font-size:14px;color:rgba(255,255,255,0.75);margin-bottom:28px;">Get the latest tips, insights, and VeAssis news delivered to your inbox.</p>
+    <form onsubmit="subForm(event)" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:480px;margin:0 auto;">
+      <input type="email" placeholder="Your email address" required style="flex:1;padding:12px 16px;border:none;font-size:14px;min-width:200px;">
+      <button type="submit" style="background:var(--gold);color:var(--white);border:none;padding:12px 28px;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;font-family:'Lato',sans-serif;">Subscribe</button>
+    </form>
+    <p id="sub-msg" style="display:none;color:var(--gold);margin-top:16px;font-size:14px;">&#10003; Thank you for subscribing!</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+function subForm(e) { e.preventDefault(); document.getElementById('sub-msg').style.display='block'; e.target.reset(); }
+</script>
+<footer class="footer">
+  <div class="footer-top">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li><a href="diversity-certifications.html">Certifications</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2023 VeAssis, LLC. All rights reserved.</p>
+    <a href="#" class="footer-login">Client Log In</a>
+  </div>
+</footer>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

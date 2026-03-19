@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWPS Accumulated Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th {
+            background: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .opportunity-title {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .opportunity-link {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        
+        .opportunity-link:hover {
+            text-decoration: underline;
+        }
+        
+        .city-name {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .date-badge {
+            background: #e0e7ff;
+            color: #667eea;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 NWPS Accumulated Results</h1>
+            <p>All opportunities found across all scans</p>
+            <p style="margin-top: 10px; font-size: 14px;">Filter: All Time</p>
+            <p style="margin-top: 5px; font-size: 12px;">Generated: March 08, 2026 at 11:19 PM</p>
+        </div>
+        
+        <div class="content">
+            <div class="summary">
+                <div class="stat-card">
+                    <div class="label">Total Scans Completed</div>
+                    <div class="value">205</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Total Opportunities</div>
+                    <div class="value">37</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">This Week</div>
+                    <div class="value">24</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Cities with Bid Pages</div>
+                    <div class="value">21</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📋 All Opportunities</h2>
+                <p>Showing 37 opportunities from all time</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>City</th>
+                            <th>Found</th>
+                            <th>Occurrences</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">078LR-26 - Bus Transportation Services for City of Irving Recreation Centers</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_078LR-26" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 08, 2026</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">071LR-26F Addendum 2 - Engineering Design Services for The 48-inch Jamison Water Supply Line Replacement & Relocation Project</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_071LR-26F Addendum 2" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 08, 2026</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">070C-26F Addendum 1 - Consultant services for Computer Aided Dispatch, Records Management System, and Jail Management System</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_070C-26F Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 08, 2026</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Huntingridge and West Lavender Stormwater Infrastructure Improvements</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2286" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2286...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 06, 2026</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">**** Re-Bid, date, time and location:  Tuesday March 17, 2026, at 11:00 AM:      City of Durham General Services Department 2011 Fay Street, Durham, NC 27704 ****</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2283" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2283...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 05, 2026</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">074D-26F - Professional Engineering Design Services for Delaware Creek 48-inch Wastewater Line from Shady Grove Road to Nursery Road</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_074D-26F" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>52</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Resources for Landscape Contractors</div>
+                                <a href="https://www.charlottenc.gov/Growth-and-Development/Doing-Business/LandscapeContractors" target="_blank" class="opportunity-link">https://www.charlottenc.gov/Growth-and-Development/Doing-Bus...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>44</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Resources for Developers and Contractors</div>
+                                <a href="https://www.charlottenc.gov/Streets-and-Neighborhoods/Housing/Resources-for-Developers-and-Contractors" target="_blank" class="opportunity-link">https://www.charlottenc.gov/Streets-and-Neighborhoods/Housin...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>44</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Insurance Guidelines for Contractors</div>
+                                <a href="https://www.providenceri.gov/wp-content/uploads/2024/11/Insurance-Guidelines-for-Contractors_Vendors-SOP-6.24.2024.pdf" target="_blank" class="opportunity-link">https://www.providenceri.gov/wp-content/uploads/2024/11/Insu...</a>
+                            </td>
+                            <td><div class="city-name">www, RI</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>48</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">071LR-26F Addendum 1 - Engineering Design Services for The 48-inch Jamison Water Supply Line Replacement & Relocation Project</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_071LR-26F Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>52</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Advertisement</div>
+                                <a href="https://drive.google.com/file/d/1I9RzOflCnRilywQLh1Q5rkCs_BF97GDh/view?usp=drive_link" target="_blank" class="opportunity-link">https://drive.google.com/file/d/1I9RzOflCnRilywQLh1Q5rkCs_BF...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>58</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Advertisement</div>
+                                <a href="https://drive.google.com/file/d/1RLSxiESzMtpRRUnxJIHwbQAAIlJlSZ_i/view?usp=drive_link" target="_blank" class="opportunity-link">https://drive.google.com/file/d/1RLSxiESzMtpRRUnxJIHwbQAAIlJ...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>22</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Procurement of Goods and Services Policy – 2510.2</div>
+                                <a href="https://portal.laserfiche.com/Portal/DocView.aspx?id=261&repo=r-b158fc8c" target="_blank" class="opportunity-link">https://portal.laserfiche.com/Portal/DocView.aspx?id=261&rep...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">View all Procurement services</div>
+                                <a href="https://orlando.gov/Our-Government/Do-Business-with-the-City" target="_blank" class="opportunity-link">https://orlando.gov/Our-Government/Do-Business-with-the-City...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Register to Receive Procurement NotificationsIf you are a supplier who wants to do business with the City of Orlando, you can sign up to receive procurement notifications for goods and services.</div>
+                                <a href="https://www.orlando.gov/Our-Government/Do-Business-with-the-City/Register-to-Receive-Procurement-Notifications" target="_blank" class="opportunity-link">https://www.orlando.gov/Our-Government/Do-Business-with-the-...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">View Current City ContractsView or search for city contracts including vendor information and contract expiration.</div>
+                                <a href="https://www.orlando.gov/Our-Government/Do-Business-with-the-City/View-Current-City-Contracts" target="_blank" class="opportunity-link">https://www.orlando.gov/Our-Government/Do-Business-with-the-...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Contractor Registration Meeting</div>
+                                <a href="https://www.orlando.gov/Events/Contractor-Registration-Meeting-March-11-2026" target="_blank" class="opportunity-link">https://www.orlando.gov/Events/Contractor-Registration-Meeti...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Consultants' Qualification Board Meeting for RQS26-0123 and RFP26-0004</div>
+                                <a href="https://www.orlando.gov/Our-Government/Public-Meetings/Consultants-Qualification-Board-Meeting-for-RQS26-0123-and-RFP26-0004" target="_blank" class="opportunity-link">https://www.orlando.gov/Our-Government/Public-Meetings/Consu...</a>
+                            </td>
+                            <td><div class="city-name">orlando, DO</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>11</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">**** Mandatory  Pre-Proposal Conference date, time and location: Thursday February 26, 2026, at 10:00 AM      Environmental & Street Services North/Solid Waste...[Read on]</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2272" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2272...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>65</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">**** Pre-Bid Meeting date, time and location:  Tuesday March 3, 2026, at 1 PM:      General Services 2011 Fay Street in Durham ****  **** SEAL Bid date, time and location: ...[Read on]</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2275" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2275...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>65</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">072LF-26F Addendum 1 - Professional Services for Irving Fire Department Growth Assessment and Master Plan Update</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_072LF-26F Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">071LR-26F - Engineering Design Services for The 48-inch Jamison Water Supply Line Replacement & Relocation Project</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_071LR-26F" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">064LF-26F Addendum 1 - Architectural Services for Joint Public Safety Facility</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_064LF-26F Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">073T-26 Addendum 1 - Mowing and Minor Trash Removal Services</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_073T-26 Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">cityofirving, UN</div></td>
+                            <td><span class="date-badge">Mar 02, 2026</span></td>
+                            <td>54</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">RFP - Gymnasium Basketball Goals</div>
+                                <a href="https://www.bidnetdirect.com/tennessee/solicitations/open-bids/RFP-Gymnasium-Basketball-Goals/0000410719?purchasingGroupId=388528051&origin=2" target="_blank" class="opportunity-link">https://www.bidnetdirect.com/tennessee/solicitations/open-bi...</a>
+                            </td>
+                            <td><div class="city-name">Knoxville, TN</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">RFP - Knoxville Fire Department (KFD) Uniforms</div>
+                                <a href="https://www.bidnetdirect.com/tennessee/solicitations/open-bids/RFP-Knoxville-Fire-Department-KFD-Uniforms/0000411445?purchasingGroupId=388528051&origin=2" target="_blank" class="opportunity-link">https://www.bidnetdirect.com/tennessee/solicitations/open-bi...</a>
+                            </td>
+                            <td><div class="city-name">Knoxville, TN</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Brinsap Bridge Repairs at Multiple Locations</div>
+                                <a href="https://www.mansfieldtexas.gov/bids.aspx?bidID=188" target="_blank" class="opportunity-link">https://www.mansfieldtexas.gov/bids.aspx?bidID=188...</a>
+                            </td>
+                            <td><div class="city-name">www, AS</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Country Club Sewer Line Repair</div>
+                                <a href="https://www.mansfieldtexas.gov/bids.aspx?bidID=187" target="_blank" class="opportunity-link">https://www.mansfieldtexas.gov/bids.aspx?bidID=187...</a>
+                            </td>
+                            <td><div class="city-name">www, AS</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>9</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Utility Bill Printing, Mailing, and Electronic Distribution</div>
+                                <a href="https://www.cedarparktexas.gov/bids.aspx?bidID=133" target="_blank" class="opportunity-link">https://www.cedarparktexas.gov/bids.aspx?bidID=133...</a>
+                            </td>
+                            <td><div class="city-name">www, AS</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>14</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">26-0131 - Entertainment District Street Sweeping Services for the World Cup</div>
+                                <a href="https://arlington-tx.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_26-0131" target="_blank" class="opportunity-link">https://arlington-tx.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">arlington-tx, UN</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>55</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">**** Bid date, time and location: Tuesday March 10, 2026, at 1:00 PM:     City of Durham General Services 2011 Fay Street Durham 27704 ****</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2279" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2279...</a>
+                            </td>
+                            <td><div class="city-name">www, NC</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>66</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">RFI - OUTDOOR EQUIPMENT & SAFETY SURFACING MATERIAL DEALERS</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=1784" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=1784...</a>
+                            </td>
+                            <td><div class="city-name">Durham, NC</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>18</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">NOI: Environmental and Street Services Management Yard Waste Repairs and Upgrades Construction</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2278" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2278...</a>
+                            </td>
+                            <td><div class="city-name">Durham, NC</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>74</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Durham Parking Facilities Maintenance Life Safety Package</div>
+                                <a href="https://www.durhamnc.gov/bids.aspx?bidID=2276" target="_blank" class="opportunity-link">https://www.durhamnc.gov/bids.aspx?bidID=2276...</a>
+                            </td>
+                            <td><div class="city-name">Durham, NC</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">070C-26F - Consultant services for Computer Aided Dispatch, Records Management System, and Jail Management System</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_070C-26F" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">Irving, TX</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>75</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">077T-26 Addendum 1 - Flow Testing and Calibration for Self-Contained Breathing Apparatus (SCBA) Equipment</div>
+                                <a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1#bid_077T-26 Addendum 1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceT...</a>
+                            </td>
+                            <td><div class="city-name">Irving, TX</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>7</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="opportunity-title">Roofing Repairs and Replacement Services</div>
+                                <a href="" target="_blank" class="opportunity-link">...</a>
+                            </td>
+                            <td><div class="city-name">Roofing, XX</div></td>
+                            <td><span class="date-badge">Feb 28, 2026</span></td>
+                            <td>174</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h2>🏛️ Cities with Bid Pages Found</h2>
+                <p>Cities where bid pages have been discovered: 21</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Bid Page URL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>www</td>
+                            <td>AS</td>
+                            <td><a href="https://www.cedarparktexas.gov/Bids.aspx" target="_blank" class="opportunity-link">https://www.cedarparktexas.gov/Bids.aspx</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>CA</td>
+                            <td><a href="https://www.ontarioca.gov/purchasing" target="_blank" class="opportunity-link">https://www.ontarioca.gov/purchasing</a></td>
+                        </tr>
+                        <tr>
+                            <td>orlando</td>
+                            <td>DO</td>
+                            <td><a href="https://orlando.gov/procurement" target="_blank" class="opportunity-link">https://orlando.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>Gainesville</td>
+                            <td>FL</td>
+                            <td><a href="https://www.demandstar.com/app/agencies/florida/city-of-gainesville-procurement-division/procurement-opportunities/" target="_blank" class="opportunity-link">https://www.demandstar.com/app/agencies/florida/city-of-gainesville-procurement-division/procurement-opportunities/</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>FL</td>
+                            <td><a href="https://www.gainesvillefl.gov/procurement" target="_blank" class="opportunity-link">https://www.gainesvillefl.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>GA</td>
+                            <td><a href="https://www.savannahga.gov/Bids.aspx" target="_blank" class="opportunity-link">https://www.savannahga.gov/Bids.aspx</a></td>
+                        </tr>
+                        <tr>
+                            <td>Shreveport</td>
+                            <td>LA</td>
+                            <td><a href="https://www.shreveportla.gov/3691/2026-Bid-Tabs" target="_blank" class="opportunity-link">https://www.shreveportla.gov/3691/2026-Bid-Tabs</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>LA</td>
+                            <td><a href="https://www.shreveportla.gov/Bids.aspx" target="_blank" class="opportunity-link">https://www.shreveportla.gov/Bids.aspx</a></td>
+                        </tr>
+                        <tr>
+                            <td>miami</td>
+                            <td>MI</td>
+                            <td><a href="https://miami.gov/procurement" target="_blank" class="opportunity-link">https://miami.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>MS</td>
+                            <td><a href="https://www.jacksonms.gov/purchasing" target="_blank" class="opportunity-link">https://www.jacksonms.gov/purchasing</a></td>
+                        </tr>
+                        <tr>
+                            <td>pasadena</td>
+                            <td>NA</td>
+                            <td><a href="https://pasadena.gov/procurement" target="_blank" class="opportunity-link">https://pasadena.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>NC</td>
+                            <td><a href="https://www.charlottenc.gov/procurement" target="_blank" class="opportunity-link">https://www.charlottenc.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>RI</td>
+                            <td><a href="https://www.providenceri.gov/purchasing" target="_blank" class="opportunity-link">https://www.providenceri.gov/purchasing</a></td>
+                        </tr>
+                        <tr>
+                            <td>Knoxville</td>
+                            <td>TN</td>
+                            <td><a href="https://www.bidnetdirect.com/tennessee/cityofknoxville" target="_blank" class="opportunity-link">https://www.bidnetdirect.com/tennessee/cityofknoxville</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>TN</td>
+                            <td><a href="https://www.knoxvilletn.gov/bids" target="_blank" class="opportunity-link">https://www.knoxvilletn.gov/bids</a></td>
+                        </tr>
+                        <tr>
+                            <td>www</td>
+                            <td>TX</td>
+                            <td><a href="https://www.mesquitetx.gov/procurement" target="_blank" class="opportunity-link">https://www.mesquitetx.gov/procurement</a></td>
+                        </tr>
+                        <tr>
+                            <td>arlington-tx</td>
+                            <td>UN</td>
+                            <td><a href="https://arlington-tx.ionwave.net/SourcingEvents.aspx?SourceType=1" target="_blank" class="opportunity-link">https://arlington-tx.ionwave.net/SourcingEvents.aspx?SourceType=1</a></td>
+                        </tr>
+                        <tr>
+                            <td>cityofirving</td>
+                            <td>UN</td>
+                            <td><a href="https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1" target="_blank" class="opportunity-link">https://cityofirving.ionwave.net/SourcingEvents.aspx?SourceType=1</a></td>
+                        </tr>
+                        <tr>
+                            <td>ibqhjb</td>
+                            <td>UN</td>
+                            <td><a href="https://ibqhjb.fa.ocs.oraclecloud.com/fscmUI/faces/NegotiationAbstracts?prcBuId=300000006739049&_afrLoop=63276482739934123&_afrWindowMode=0&_afrWindowId=null&_adf.ctrl-state=15mni2y6ki_1&_afrFS=16&_afrMT=screen&_afrMFW=1710&_afrMFH=896&_afrMFDW=1710&_afrMFDH=1107&_afrMFC=10&_afrMFCI=0&_afrMFM=0&_afrMFR=192&_afrMFG=0&_afrMFS=0&_afrMFO=0" target="_blank" class="opportunity-link">https://ibqhjb.fa.ocs.oraclecloud.com/fscmUI/faces/NegotiationAbstracts?prcBuId=300000006739049&_afrLoop=63276482739934123&_afrWindowMode=0&_afrWindowId=null&_adf.ctrl-state=15mni2y6ki_1&_afrFS=16&_afrMT=screen&_afrMFW=1710&_afrMFH=896&_afrMFDW=1710&_afrMFDH=1107&_afrMFC=10&_afrMFCI=0&_afrMFM=0&_afrMFR=192&_afrMFG=0&_afrMFS=0&_afrMFO=0</a></td>
+                        </tr>
+                        <tr>
+                            <td>louisvilleky</td>
+                            <td>UN</td>
+                            <td><a href="https://louisvilleky.bonfirehub.com/portal/?tab=openOpportunities" target="_blank" class="opportunity-link">https://louisvilleky.bonfirehub.com/portal/?tab=openOpportunities</a></td>
+                        </tr>
+                        <tr>
+                            <td>rfp</td>
+                            <td>UN</td>
+                            <td><a href="https://rfp.coj.net/rfp/solicitation/SolicitationDefault.asp" target="_blank" class="opportunity-link">https://rfp.coj.net/rfp/solicitation/SolicitationDefault.asp</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>NWPS - Nationwide Procurement Search | Accumulated Database Report</p>
+            <p>Data persists across all scans. Last scan updates the database.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --navy: #162443; --navy-dark: #0d1a33; --navy-mid: #1e3059; --gold: #c9a84c; --white: #ffffff; --light-gray: #f5f5f5; --text-dark: #2c2c2c; --text-mid: #555; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', Arial, sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .navbar-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 110px; gap: 16px; }
+    .logo-wrap { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .logo-wrap img { height: 82px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; list-style: none; flex: 1; justify-content: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a, .nav-links > li > span { display: block; padding: 24px 14px; color: var(--white); text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .nav-links > li > a:hover, .nav-links > li > span:hover, .nav-links > li > a.active { color: var(--gold); }
+    .nav-links > li > span::after, .nav-links > li.has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-dark); min-width: 240px; z-index: 200; border-top: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .dropdown-menu a { display: block; padding: 12px 20px; color: var(--white); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .dropdown-menu a:hover { background: var(--navy-mid); color: var(--gold); }
+    .nav-links > li:hover .dropdown-menu { display: block; }
+    .btn-consult { flex-shrink: 0; background: transparent; color: var(--white); border: 2px solid var(--white); padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .btn-consult:hover { background: var(--white); color: var(--navy); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+    .page-hero { background: var(--navy); color: var(--white); padding: 64px 32px; text-align: center; }
+    .page-hero h1 { font-size: 36px; font-weight: 700; letter-spacing: 0.04em; font-family: 'Lato', sans-serif; margin-bottom: 12px; }
+    .page-hero p { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 600px; margin: 0 auto; }
+    .gold-divider { width: 60px; height: 3px; background: var(--gold); margin: 16px auto 0; }
+    .page-content { max-width: 1100px; margin: 0 auto; padding: 64px 32px; }
+    .footer { background: var(--navy-dark); color: var(--white); padding: 48px 32px 24px; }
+    .footer-top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; }
+    .footer-nav li { position: relative; }
+    .footer-nav li:not(:last-child)::after { content: '|'; padding: 0 8px; color: rgba(255,255,255,0.3); }
+    .footer-nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
+    .footer-login:hover { color: var(--white); }
+    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
+      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .hamburger { display: flex; }
+      .navbar-inner { position: relative; }
+      .page-hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo-wrap"><img src="img/logo.png" alt="VeAssis Logo"></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li class="has-dropdown"><span>Certifications</span>
+        <div class="dropdown-menu">
+          <a href="diversity-certifications.html">Diversity Certifications</a>
+          <a href="professional-certifications.html">Professional Certifications</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="about-us.html" class="active">About Us</a>
+        <div class="dropdown-menu">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="company-presentation.html">Company Presentation</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="book-online.html">Book Individual Services</a>
+          <a href="#">Get DBE Sub List</a>
+          <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
+          <a href="#">DBE Pre-Award Service</a>
+          <a href="#">DEI &amp; Supplier Diversity Services</a>
+        </div>
+      </li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li class="has-dropdown"><a href="contact.html">Contact</a>
+        <div class="dropdown-menu">
+          <a href="careers.html">Careers</a>
+          <a href="#">QR Code</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <h1>COMPANY PRESENTATION</h1>
+  <div class="gold-divider"></div>
+  <p>VeAssis Company Overview Presentation</p>
+</section>
+
+<div class="page-content">
+  <div style="max-width:900px;margin:0 auto;">
+
+    <!-- Google Slides Embed -->
+    <div style="background:#000;border-radius:4px;overflow:hidden;margin-bottom:48px;box-shadow:0 12px 40px rgba(0,0,0,0.2);">
+      <div style="background:var(--navy-dark);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Lato',sans-serif;font-size:12px;color:rgba(255,255,255,0.6);letter-spacing:0.06em;text-transform:uppercase;">VeAssis Company Overview Presentation</span>
+        <a href="https://docs.google.com/presentation/d/1KzsjpTSjQlAWCkqxURIkeJI2fTpo7aAP8hfQ23C-6Uc/edit" target="_blank" style="font-family:'Lato',sans-serif;font-size:11px;color:var(--gold);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;">Open in Google Slides ↗</a>
+      </div>
+      <div style="position:relative;padding-top:56.25%;background:var(--navy);">
+        <iframe
+          src="https://docs.google.com/presentation/d/1KzsjpTSjQlAWCkqxURIkeJI2fTpo7aAP8hfQ23C-6Uc/embed?start=false&loop=false&delayms=3000&rm=minimal"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+          title="VeAssis Company Overview Presentation"
+          allowfullscreen="true"
+          mozallowfullscreen="true"
+          webkitallowfullscreen="true"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Presentation Highlights -->
+    <h2 style="font-family:'Lato',sans-serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:32px;text-align:center;">Company Highlights</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;text-align:center;">
+      <div style="padding:32px 20px;background:var(--light-gray);">
+        <div style="font-size:40px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;margin-bottom:8px;">25+</div>
+        <div style="font-size:13px;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-family:'Lato',sans-serif;">Years of Industry Experience</div>
+      </div>
+      <div style="padding:32px 20px;background:var(--light-gray);">
+        <div style="font-size:40px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;margin-bottom:8px;">5+</div>
+        <div style="font-size:13px;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-family:'Lato',sans-serif;">Diversity Certifications</div>
+      </div>
+      <div style="padding:32px 20px;background:var(--light-gray);">
+        <div style="font-size:40px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;margin-bottom:8px;">100%</div>
+        <div style="font-size:13px;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-family:'Lato',sans-serif;">Virtual &amp; Scalable</div>
+      </div>
+    </div>
+
+    <div style="background:var(--navy);color:var(--white);padding:40px;text-align:center;">
+      <h3 style="font-family:'Lato',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;">Want to Learn More?</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:28px;">Schedule a consultation to discuss how VeAssis can support your business goals.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="display:inline-block;background:var(--gold);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 32px;text-decoration:none;">Request a Consultation</a>
+        <a href="capabilities.html" style="display:inline-block;border:2px solid rgba(255,255,255,0.6);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:12px 32px;text-decoration:none;">View Capability Statement</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-top">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li><a href="diversity-certifications.html">Certifications</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2023 VeAssis, LLC. All rights reserved.</p>
+    <a href="#" class="footer-login">Client Log In</a>
+  </div>
+</footer>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VeAssis Capability Statement</title>
+  <style>
+    * {
+      margin: 0; 
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      line-height: 1.4;
+      background-color: #fff;
+      font-size: 12px;
+    }
+
+    /* Content Wrapper */
+    .content-wrapper {
+      border: 8px solid #ccc;
+      max-width: 1100px;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+    }
+
+    /* Header Section */
+    .header {
+      background-color: #1E2A45;
+      color: #ffffff;
+      padding: 20px;
+      background-position: right center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 200px;
+      border-bottom: 1px solid #fff;
+      text-align: center;
+      border-radius: 10px;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 10px;
+    }
+
+    .header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-columns {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 20px;
+    }
+    
+    .left-header {
+      flex: 1;
+      text-align: left;
+    }
+    
+    .right-header {
+      flex: 1;
+      color: #fff;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      text-align: right;
+    }
+   
+    .right-header a {
+      color: #4db9eb;
+      text-decoration: none;
+    }
+
+    .logo {
+      height: 80px;
+      margin-bottom: 10px;
+    }
+    
+    .h2i {
+      font-size: 1.8rem;
+      color: #fff;
+      margin: 0;
+    }
+
+    /* Business Info Bar */
+    .business-info {
+      background-color: #444;
+      color: #fff;
+      padding: 8px 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    .business-info a {
+      color: #ffc;
+      text-decoration: none;
+    }
+
+    /* Introduction */
+    .intro {
+      text-align: center;
+      margin: 15px auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Certification Logos */
+    .certifications {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 15px auto;
+      flex-wrap: wrap;
+    }
+    .certifications img {
+      width: 50px;
+      height: auto;
+    }
+
+    /* Two-Column Container */
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .left-column, .right-column {
+      flex: 1;
+      min-width: 300px;
+      background-color: #f9f9f9;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      background-color: #002855;
+      color: #fff;
+      padding: 6px;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      text-align: center;
+      text-transform: uppercase;
+      border-radius: 6px;
+    }
+
+    /* Subheadings */
+    h3 {
+      color: #002855;
+      margin-top: 0.8rem;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    /* Lists */
+    ul {
+      list-style: disc;
+      margin-left: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    li {
+      margin-bottom: 0.2rem;
+      font-size: 12px;
+    }
+
+    /* Contact Info */
+    .contact-info p {
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      font-size: 12px;
+    }
+    .contact-info a {
+      color: #002855;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    /* Print Buttons Container */
+    .print-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px auto;
+    }
+
+    .print-button {
+      padding: 8px 16px;
+      background-color: #002855;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .print-button.grayscale {
+      background-color: #666;
+    }
+
+    .print-button:hover {
+      opacity: 0.9;
+    }
+
+    /* Payment Options */
+    .payment-options {
+      background-color: #e8f4f8;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    /* Color Print Styles - Preserves all colors and backgrounds with optimized spacing */
+    @media print {
+      .print-buttons {
+        display: none !important;
+      }
+      
+      .content-wrapper {
+        border: none;
+        margin: 0;
+        padding: 5px;
+        max-width: none;
+      }
+
+      body.color-print .header {
+        background-color: #1E2A45 !important;
+        color: #ffffff !important;
+        height: auto !important;
+        padding: 10px !important;
+        margin-bottom: 8px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .header::before {
+        background-color: rgba(0, 0, 0, 0.65) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .logo {
+        height: 60px !important;
+        margin-bottom: 5px !important;
+      }
+
+      body.color-print .h2i {
+        font-size: 1.2rem !important;
+        margin: 5px 0 !important;
+      }
+
+      body.color-print .business-info {
+        background-color: #444 !important;
+        color: #fff !important;
+        font-size: 10px !important;
+        padding: 5px !important;
+        margin-bottom: 8px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .intro {
+        font-size: 11px !important;
+        margin: 8px 0 !important;
+        line-height: 1.3 !important;
+      }
+
+      body.color-print .certifications {
+        margin: 8px auto !important;
+      }
+
+      body.color-print .certifications img {
+        width: 30px !important;
+      }
+
+      body.color-print .columns {
+        gap: 8px !important;
+        margin-top: 8px !important;
+      }
+
+      body.color-print .left-column,
+      body.color-print .right-column {
+        background-color: #f9f9f9 !important;
+        padding: 8px !important;
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print h2.section-title {
+        background-color: #002855 !important;
+        color: #fff !important;
+        font-size: 0.9rem !important;
+        margin: 5px 0 !important;
+        padding: 3px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .payment-options {
+        background-color: #e8f4f8 !important;
+        font-size: 9px !important;
+        padding: 5px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .right-header a {
+        color: #4db9eb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print h3 {
+        color: #002855 !important;
+        font-size: 0.8rem !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print li {
+        font-size: 10px !important;
+        margin-bottom: 0.1rem !important;
+      }
+
+      body.color-print .footer-note {
+        font-size: 10px !important;
+        margin-top: 8px !important;
+      }
+    }
+
+    /* Grayscale Print Styles - Original black and white styling */
+    @media print {
+      body.grayscale-print * {
+        color: black !important;
+      }
+      
+      body.grayscale-print .header,
+      body.grayscale-print .left-column,
+      body.grayscale-print .right-column,
+      body.grayscale-print .section-title,
+      body.grayscale-print .footer-note,
+      body.grayscale-print .business-info,
+      body.grayscale-print .payment-options {
+        background-color: transparent !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    
+      body.grayscale-print a {
+        color: black !important;
+        text-decoration: none !important;
+      }
+
+      body.grayscale-print .header {
+        height: auto;
+        padding: 10px;
+        background-image: none !important;
+        border: 1px solid #000;
+      }
+    
+      body.grayscale-print .header img.logo {
+        height: 60px;
+        margin: 0 auto 5px;
+        display: block;
+      }
+    
+      body.grayscale-print .h2i {
+        font-size: 1.2rem;
+        margin: 5px 0;
+        text-align: center;
+      }
+    
+      body.grayscale-print .intro {
+        font-size: 11px;
+        margin: 8px 0;
+        line-height: 1.3;
+      }
+    
+      body.grayscale-print .certifications img {
+        width: 30px;
+      }
+    
+      body.grayscale-print .footer-note {
+        font-size: 10px;
+        margin-top: 8px;
+      }
+    
+      body.grayscale-print h2.section-title {
+        font-size: 0.9rem;
+        margin: 5px 0;
+        padding: 3px;
+        border: 1px solid #000;
+      }
+    
+      body.grayscale-print h3 {
+        font-size: 0.8rem;
+      }
+    
+      body.grayscale-print .columns {
+        gap: 8px;
+        margin-top: 8px;
+      }
+    
+      body.grayscale-print .left-column,
+      body.grayscale-print .right-column {
+        padding: 8px;
+        font-size: 10px;
+        line-height: 1.2;
+        border: 1px solid #000;
+      }
+    
+      body.grayscale-print li {
+        font-size: 10px;
+        margin-bottom: 0.1rem;
+      }
+
+      body.grayscale-print .business-info {
+        font-size: 10px;
+        padding: 5px;
+        border: 1px solid #000;
+      }
+
+      body.grayscale-print .payment-options {
+        font-size: 9px;
+        padding: 5px;
+        border: 1px solid #000;
+      }
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .header {
+        height: auto;
+        padding: 15px;
+      }
+      .header img.logo {
+        height: 60px;
+      }
+      .h2i {
+        font-size: 1.5rem;
+      }
+      .header-columns {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .right-header {
+        text-align: center;
+      }
+      .print-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-wrapper">
+
+  <!-- Print Buttons -->
+  <div class="print-buttons">
+    <button class="print-button" onclick="printColor()">Print Color Version</button>
+    <button class="print-button grayscale" onclick="printGrayscale()">Print Grayscale Version</button>
+  </div>
+
+  <!-- Print Content -->
+  <div class="print-content">
+
+  <!-- HEADER with Logo and Company Name -->
+  <section class="header">
+    <div class="header-columns">
+      <!-- Left Side (Logo + Title) -->
+      <div class="left-header">
+        <img src="https://static.wixstatic.com/media/bd8f59_a98cbbcee1c84c4bae30bfbdd35cbc62~mv2.png/v1/fill/w_268,h_188,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Email%20Signature%20Logo_edited_edited_edite.png" alt="VeAssis Logo" class="logo"/>
+        <h2 class="h2i">Capability Statement</h2>
+      </div>
+
+      <!-- Right Side (Contact Info) -->
+      <div class="right-header">
+        <p><strong>16637 Cordiller Dr, Round Rock, TX 78681</strong></p>
+        <p><strong>Stephanie Lane (President)</strong><br>
+          Ph: (512) 508-3611<br>
+          Email: <a href="mailto:stephanie.lane@veassis.com">stephanie.lane@veassis.com</a>
+        </p>
+        <p><strong>Douglas Lane (Managing Director)</strong><br>
+          Ph: (512) 508-3307<br>
+          Email: <a href="mailto:doug.lane@veassis.com">doug.lane@veassis.com</a><br>
+          Website: <a href="https://www.veassis.com">www.veassis.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Information Bar -->
+  <div class="business-info">
+    <strong>DUNS:</strong> 063826834 | 
+    <strong>CAGE:</strong> 9R7C6 | 
+    <strong>UEI:</strong> M3V5YJJ62QL5 | 
+    <strong>NAICS:</strong> 561110, 541611, 561320, 561499
+  </div>
+
+  <!-- INTRODUCTION TEXT -->
+  <div class="intro">
+    <p>
+      VeAssis LLC delivers administrative, operational, and technical consulting solutions to federal agencies, state and local governments, and private sector organizations. With over 25 years of experience, we help organizations streamline workflows, reduce overhead costs, and implement efficient solutions to improve performance, scalability, and compliance.
+    </p>
+  </div>
+
+  <!-- CERTIFICATION LOGOS -->
+  <div class="certifications">
+    <img src="./img/dbe_logo_2.jpg" alt="DBE Logo" />
+    <img src="./img/SBE-Logo-cropped.jpg" alt="SBE Logo" />
+    <img src="img/wbe.webp" alt="WBE Logo" />
+    <img src="https://bizcentralusa.com/wp-content/uploads/2019/02/DBE_Cert.png" alt="DBE Logo" />
+    <img src="https://comptroller.texas.gov/purchasing/images/hub-logo.svg" alt="HUB Logo" />
+    <img src="./img/ACDBE-Certified.avif" alt="" />
+    <div style="transform: scale(0.53); transform-origin: left;"><div data-iframe-width="104" data-iframe-height="137" data-share-badge-id="9c6bab74-48f7-4bea-90ef-d6695ffed06b" data-share-badge-host="https://www.credly.com"></div></div>
+  </div>
+
+  <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <div class="columns">
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <!-- Core Competencies -->
+      <h2 class="section-title">Core Competencies</h2>
+      <ul>
+        <li><strong>Administrative Support Services</strong> including data analytics, reporting, calendar management, and document preparation</li>
+        <li><strong>DBE Compliance Management</strong> support for agencies, prime contractors, and subcontractors</li>
+        <li><strong>Technical Consulting and Engineering</strong> using Scrum/Agile methodology</li>
+        <li><strong>Strategic Planning and PMP Certified Project Management</strong> with CPM and Gantt chart scheduling</li>
+        <li><strong>Temporary Staffing Solutions</strong> and workforce augmentation</li>
+        <li><strong>Business Process Optimization</strong> and workflow automation</li>
+        <li><strong>Fractional CTO Services </strong> including technology strategy, digital transformation, and IT leadership for growing organizations</li>
+        <li><strong>Corporate Event Planning and Management </strong> from concept to execution, including virtual and hybrid events</li>
+      </ul>
+     
+      <!-- Differentiators -->
+      <h2 class="section-title">Differentiators</h2>
+      <ul>
+        <li><strong>25+ Years of Deep Experience:</strong> Subject matter expertise in federal certification requirements and compliance across all DBE certifications including HUB, WBE, and MBE</li>
+        <li><strong>DBE Compliance-as-a-Service Platform:</strong> Plug-and-play solution with API integration, IT environment friendly and secure</li>
+        <li><strong>End-to-End Partnership:</strong> Augment customer teams from project start through implementation and beyond</li>
+        <li><strong>Proven Cost Savings:</strong> Negotiated vendor contracts reducing costs by 20%, cut project overruns by 30%</li>
+        <li><strong>Industry Certifications:</strong> <a href="https://verify.skilljar.com/c/a5nnsaqavj88">Procore Certified Project Manager</a>, Agile/Scrum methodology expert</li>
+        <li><strong>Compliance Auditing:</strong> Schedule and conduct comprehensive DBE compliance audits</li>
+      </ul>
+
+      <!-- Payment Options -->
+      <div class="payment-options">
+        <strong>Payment Options:</strong> Credit Card | ACH | Government Credit Card
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+      <h2 class="section-title">Company Data</h2>
+      <p><strong>Woman-Owned Small Business (WOSB)</strong><br/>
+      <strong>DBE | HUB | WBE | MBE | SBE | ACDBE Certified</strong></p>
+
+      <h3>NAICS Codes</h3>
+      <ul>
+        <li>561110 - Office Administrative Services</li>
+        <li>541611 - Admin and General Management Consulting</li>
+        <li>561320 - Temporary Help Services</li>
+        <li>561499 - All Other Business Support Services</li>
+        <li>561920 - Convention and Trade Show Organizers</li>
+      </ul>
+
+      <h3>NIGP Codes</h3>
+      <ul>
+        <li>92558 - Administrative Services</li>
+        <li>92040 - Consulting Services, Management</li>
+        <li>96710 - Temporary Personnel Services</li>
+      </ul>
+
+      <h2 class="section-title">Past Performance</h2>
+      <ul>
+        <li><strong>State and Private Industry:</strong> Successfully delivered comprehensive administrative support services, achieving 99% accuracy in executive scheduling and 95% client retention rate</li>
+        <li><strong>Intel Corporation (DFx Verification):</strong> Scaled remote engineering team from 0 to 11 members, implemented Agile workflows, delivered >$100M in cost savings through linear regression forecasting model</li>
+        <li><strong>Dell Technologies:</strong> Automated scheduling and onboarding processes, eliminated scheduling conflicts, accelerated reporting capabilities</li>
+        <li><strong>Multi-Sector Experience:</strong> Proven track record across technology, healthcare, real estate, and professional services with 90%+ client satisfaction</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    VeAssis LLC stands ready to deliver high-quality, efficient, and innovative solutions. 
+    Our comprehensive certifications and proven track record demonstrate our commitment to excellence, 
+    diversity, and customer success.
+  </div>
+  </div> <!-- End of print-content -->
+ </div> <!-- End of content-wrapper -->
+
+ <script>
+  const backgroundImages = [
+    "https://static.wixstatic.com/media/00e2d1_7645d4fbf2e046d8843062ae550a230e~mv2.png/v1/fill/w_1024,h_769,fp_0.50_0.50,q_95,enc_auto/00e2d1_7645d4fbf2e046d8843062ae550a230e~mv2.png",
+    "https://static.wixstatic.com/media/00e2d1_281807c547ff4bd2aa8cdabd506177d0~mv2.webp/v1/fill/w_454,h_341,al_c,q_90,enc_auto/00e2d1_281807c547ff4bd2aa8cdabd506177d0~mv2.webp",
+    "https://static.wixstatic.com/media/bd8f59_6e61ff6f14964804b0889722d566d77a~mv2.png/v1/fill/w_454,h_341,fp_0.50_0.50,q_95,enc_auto/bd8f59_6e61ff6f14964804b0889722d566d77a~mv2.png"
+  ];
+
+  const header = document.querySelector('.header');
+  if (header) {
+    header.style.backgroundImage = `url("${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}")`;
+  }
+
+  function printColor() {
+    document.body.className = 'color-print';
+    window.print();
+    document.body.className = '';
+  }
+
+  function printGrayscale() {
+    document.body.className = 'grayscale-print';
+    window.print();
+    document.body.className = '';
+  }
+</script>
+</body>
+</html>

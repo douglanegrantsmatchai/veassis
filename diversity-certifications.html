@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diversity Certifications | veassis</title>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --navy: #162443; --navy-dark: #0d1a33; --navy-mid: #1e3059; --gold: #c9a84c; --white: #ffffff; --light-gray: #f5f5f5; --text-dark: #2c2c2c; --text-mid: #555; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', Arial, sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .navbar-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 110px; gap: 16px; }
+    .logo-wrap { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .logo-wrap img { height: 82px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; list-style: none; flex: 1; justify-content: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a, .nav-links > li > span { display: block; padding: 24px 14px; color: var(--white); text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .nav-links > li > a:hover, .nav-links > li > span:hover, .nav-links > li > a.active { color: var(--gold); }
+    .nav-links > li > span::after, .nav-links > li.has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-dark); min-width: 220px; z-index: 200; border-top: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .dropdown-menu a { display: block; padding: 12px 20px; color: var(--white); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .dropdown-menu a:hover { background: var(--navy-mid); color: var(--gold); }
+    .nav-links > li:hover .dropdown-menu { display: block; }
+    .btn-consult { flex-shrink: 0; background: transparent; color: var(--white); border: 2px solid var(--white); padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .btn-consult:hover { background: var(--white); color: var(--navy); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+    .footer { background: var(--navy-dark); color: var(--white); padding: 48px 32px 24px; }
+    .footer-top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; }
+    .footer-nav li { position: relative; }
+    .footer-nav li:not(:last-child)::after { content: '|'; padding: 0 8px; color: rgba(255,255,255,0.3); }
+    .footer-nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-social { display: flex; gap: 12px; align-items: center; }
+    .footer-social a img { width: 28px; height: 28px; object-fit: contain; opacity: 0.85; transition: opacity 0.2s; }
+    .footer-social a:hover img { opacity: 1; }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
+    .footer-login:hover { color: var(--white); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
+      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .hamburger { display: flex; }
+      .navbar-inner { position: relative; }
+    }
+
+    .page-intro { max-width: 900px; margin: 0 auto; padding: 64px 40px 48px; }
+    .page-intro h1 { font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 20px; font-family: 'Lato', sans-serif; line-height: 1.3; }
+    .page-intro p { font-size: 15px; line-height: 1.8; color: var(--text-mid); }
+    .gallery-section { padding: 0 40px 80px; max-width: 1100px; margin: 0 auto; }
+    .masonry-grid { columns: 3; column-gap: 16px; }
+    .masonry-item { break-inside: avoid; margin-bottom: 16px; }
+    .masonry-item img { width: 100%; display: block; cursor: pointer; transition: opacity 0.2s; }
+    .masonry-item img:hover { opacity: 0.85; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    .lb-close { position: absolute; top: 24px; right: 32px; color: #fff; font-size: 40px; cursor: pointer; line-height: 1; }
+    @media (max-width: 900px) { .masonry-grid { columns: 2; } }
+    @media (max-width: 500px) { .masonry-grid { columns: 1; } }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo-wrap"><img src="img/logo.png" alt="VeAssis Logo"></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li class="has-dropdown"><span>Certifications</span>
+        <div class="dropdown-menu">
+          <a href="diversity-certifications.html">Diversity Certifications</a>
+          <a href="professional-certifications.html">Professional Certifications</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="about-us.html">About Us</a>
+        <div class="dropdown-menu">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="company-presentation.html">Company Presentation</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="book-online.html">Book Individual Services</a>
+          <a href="#">Get DBE Sub List</a>
+          <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
+          <a href="#">DBE Pre-Award Service</a>
+          <a href="#">DEI &amp; Supplier Diversity Services</a>
+        </div>
+      </li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li class="has-dropdown"><a href="contact.html">Contact</a>
+        <div class="dropdown-menu">
+          <a href="careers.html">Careers</a>
+          <a href="#">QR Code</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+  </div>
+</header>
+
+
+<div class="page-intro">
+  <h1>Recognized for Diversity, Certified for Excellence</h1>
+  <p>At VeAssis LLC, diversity is more than a value — it's a certified strength.<br>
+  We are proud to hold multiple active diversity certifications that reflect our commitment to equity, opportunity, and representation. These include:</p>
+</div>
+<section class="gallery-section">
+  <div class="masonry-grid">
+  <div class="masonry-item"><img src="img/div-cert01.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert02.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert03.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert04.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert05.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert06.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert07.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert08.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert09.avif" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert10.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert11.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert12.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert13.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert14.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert15.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert16.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert17.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert18.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert19.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert20.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert21.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert22.jpg" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert23.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert24.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert25.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert26.webp" alt="Diversity Certification" onclick="openLb(this)"></div>
+  <div class="masonry-item"><img src="img/div-cert27.png" alt="Diversity Certification" onclick="openLb(this)"></div>
+  </div>
+</section>
+<div class="lightbox" id="lb">
+  <span class="lb-close" onclick="closeLb()">&times;</span>
+  <img src="" id="lbImg" alt="">
+</div>
+<script>
+  function openLb(el) { document.getElementById('lbImg').src=el.src; document.getElementById('lb').classList.add('open'); }
+  function closeLb() { document.getElementById('lb').classList.remove('open'); }
+  document.getElementById('lb').addEventListener('click', function(e){ if(e.target===this) closeLb(); });
+</script>
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li><li><a href="capabilities.html">Capability Statement</a></li>
+      <li><a href="diversity-certifications.html">Diversity Certifications</a></li>
+      <li><a href="professional-certifications.html">Professional Certifications</a></li>
+      <li><a href="#">About Us</a></li><li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Services</a></li><li><a href="#">Crowd Investing</a></li>
+      <li><a href="#">Contact</a></li><li><a href="#">Blog</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com/company/16261651/" target="_blank"><img src="img/icon-linkedin.png" alt="LinkedIn"></a>
+      <a href="https://www.facebook.com/profile.php?id=61558924111562" target="_blank"><img src="img/icon-facebook.png" alt="Facebook"></a>
+      <a href="https://www.veassis.com/blog" target="_blank"><img src="img/icon-blog.png" alt="Blog"></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2023 VeAssis, LLC</p>
+    <a href="#" class="footer-login">Client Log In</a>
+  </div>
+</footer>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
