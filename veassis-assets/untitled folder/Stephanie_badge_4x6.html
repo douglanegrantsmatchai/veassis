@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Print</title>
+    <style>
+        @page { size: 4in 6in; margin: 0; }
+        body {
+            width: 4in;
+            height: 6in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #000;
+            font-family: Arial, sans-serif;
+        }
+        .badge {
+            position: relative;
+            text-align: center;
+            padding: 10px;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .logo img {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 125px;
+        }
+        .name {
+            font-size: 49px;
+            font-weight: bold;
+            margin-top: 51px;
+            text-align: right;
+            margin-bottom: 5px;
+            padding-top: 70px;
+        }
+        .company {
+            font-size: 32px;
+            margin-top: 10px;
+            text-align: right;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .title {
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .photo img{
+            top: 10px;
+            position: absolute;
+            right: 10px;  
+            width: 110px;
+            height: 110px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            object-fit: cover
+        }
+        .qr img {
+            bottom: 95px;
+            position: absolute;
+            right: 13px;  
+            width: 130px;
+            height: 130px;
+            margin-bottom: 10px;
+        }
+
+
+        .certs {
+            font-size: 14px;
+            text-align: left; /* Center text horizontally */
+            color: white; /* Make text white for contrast */
+            position: absolute; /* Use absolute positioning to control placement */
+            display: flex; /* Enable flexbox */
+            align-items: center; /* Center text vertically */
+            justify-content: left; /* Center text horizontally */
+            padding: 00px 4px; /* Add padding for spacing inside the banner */
+            background-color: #0F2958   ; /* Black background for the banner */
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%); /* Create the arrow shape */
+            width: 63%; /* Ensure it spans the width of the badge */
+            left: 0; /* Align the left edge with the badge */
+            box-sizing: border-box; /* Include padding in the width calculation */
+            height: 40px; /* Set a fixed height for the banner */
+            top: 54%; /* Adjust this value to move the banner further down */
+        }
+
+        .naics {
+            font-size: 17px;
+            position: absolute;
+            left: 10px;  
+            bottom: 10px;  
+            text-align: left;
+            margin: 0 auto;
+            width: calc(100%-20px);
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="badge">
+        <div class="logo">
+            <img src="./veassis_black_image.png" alt="VeAssis Logo">
+        </div>
+        <br><div class="name">Stephanie Lane</div>
+        <div class="title">Owner / CEO</div>
+        <div class="company">VeAssis, LLC</div>
+        <div class="photo">
+            <img src="./stephanie.jpg" alt="photo Code">
+        </div>
+        <div class="certs">
+            DBE | HUB | WBE | MBE | ACDBE
+        </div>
+        <div class="qr">
+            <img src="./qr-code.png" alt="QR Code">
+        </div>
+        <div class="naics">
+            <strong>NAICS Codes</strong><br>
+            <strong>541611 </strong>- Administrative<br>
+            <strong>561110 </strong>- Office Administrative Services<br>
+            <strong>561499 </strong>- All Other Business Support Services<br>
+            <strong>541519 </strong>- Other Computer Related Services<br>
+            <strong>561320 </strong>- Temporary Help Services<br>
+        </div>
+    </div>
+</body>
+</html>

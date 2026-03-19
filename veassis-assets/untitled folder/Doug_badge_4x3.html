@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Print</title>
+    <style>
+        @page { size: 4in 3in; margin: 0; }
+        body {
+            width: 4in;
+            height: 3in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #000;
+            font-family: Arial, sans-serif;
+        }
+        .badge {
+            position: relative;
+            text-align: center;
+            padding: 10px;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .logo img {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 65px;
+        }
+        .name {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding-top: 70px;
+        }
+        .company {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        .title {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .qr img {
+            top: 10px;
+            position: absolute;
+            right: 10px;  
+            width: 70px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+        .certs {
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+        .naics {
+            font-size: 10px;
+            position: absolute;
+            right: 10px;  
+            padding-top: 7px;
+            text-align: left;
+            left: -25px;
+            margin: 0 auto;
+            width: 80%;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="badge">
+        <div class="logo">
+            <img src="./veassis_black_image.png" alt="VeAssis Logo">
+        </div>
+        <div class="name">Doug Lane</div>
+        <div class="title">Managing Director</div>
+        <div class="company">VeAssis, LLC</div>
+        <div class="qr">
+            <img src="./qr-code.png" alt="QR Code">
+        </div>
+        <div class="certs">
+            Certified: DBE | HUB | WBE | MBE
+        </div>
+        <div class="naics">
+            <strong>NAICS Codes</strong><br>
+            <strong>561110 </strong>- Office Administrative Services<br>
+            <strong>561499 </strong>- All Other Business Support Services<br>
+            <strong>541519 </strong>- Other Computer Related Services<br>
+            <strong>561320 </strong>- Temporary Help Services<br>
+            <strong>541611 </strong>- Administrative
+        </div>
+    </div>
+</body>
+</html>

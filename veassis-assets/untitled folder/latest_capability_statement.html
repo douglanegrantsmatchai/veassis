@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VeAssis Capability Statement</title>
+  <style>
+    * {
+      margin: 0; 
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      line-height: 1.4;
+      background-color: #fff;
+    }
+
+ /* Content Wrapper */
+ .content-wrapper {
+  border: 8px solid #ccc; /* Border color */
+  max-width: 1100px; /* or whatever width you want */
+  border-radius: 15px; /* Rounded corners */
+  justify-content: absolute; /* Align the content at the bottom */
+  padding: 20px; /* Padding inside the border */
+  margin: 20px; /* Margin outside the border */
+}
+    /* Header Wrapper */
+    .header-wrapper {
+      max-width: 1100px; /* or whatever width you want */
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Header Section */
+    .header {
+      background-color: #1E2A45; /* Example brand color */
+      color: #ffffff;
+      padding: 155px;
+      background-position: right top; /* Position the background image at the top right corner */
+      background-size: contain; /* Ensure the image covers the entire header */
+      background-repeat: no-repeat; /* Prevent the image from repeating */
+      display: flex;
+      flex-direction: column; /* Stack the logo and text vertically */
+      justify-content: flex-end; /* Align the content at the bottom */
+      align-items: left; /* Center the content horizontally */
+      position: relative; /* So we can position images inside */
+      height: 220px; /* Double the height of the header */
+      border-bottom: 1px solid #fff; /* Add a white line at the bottom of the header */
+      text-align: left; /* Align the text to the left */
+      max-width: unset; /* Remove max-width */
+      margin: unset; /* Remove margin */
+      padding-top: 200px;
+    }
+
+    .header img.logo {
+      height: 140px;
+      margin-right: 500px; /* spacing between logo and text */
+      left: 25px;
+      position: absolute;
+      margin-bottom: 65px; /* spacing between logo and text */
+      margin-top: 60px; /* spacing between logo and text */
+    }
+
+    .header img.img2 {
+      display: block;
+      margin: 0 auto;
+      margin-top: 30px; /* spacing between logo and text */
+      height: 150px; /* Adjust the height as needed */
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    /* Top-Right Images (Hero/Decorative Photos) */
+    .header-images {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+    .header-images img {
+      width: 100px;   /* adjust as needed */
+      height: auto;
+      border-radius: 6px; /* slight rounding for images if desired */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Dark Bar with Website/Tagline (optional) */
+    .top-bar {
+      background-color: #444; /* dark contrast bar */
+      color: #fff;
+      padding: 10px 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      max-width: 110%; 
+      margin: 0 auto; /* Center the top-bar */
+    }
+    .top-bar a {
+      color: #ffc;
+      text-decoration: none;
+    }
+
+    /* Capability Statement Title */
+    .cap-statement-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 20px auto;
+      color: #002855;
+    }
+
+    /* Intro Paragraph */
+    .intro {
+      width: 90%;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    /* Certification Logos */
+    .certifications {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 20px auto 10px;
+      width: 90%;
+      max-width: 700px;
+    }
+    .certifications img {
+      width: 60px;  /* adjust as needed */
+      height: auto;
+      align-items: center;
+    }
+
+    .certifications2 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 20px auto 10px;
+      width: 90%;
+      max-width: 700px;
+    }
+    .certifications img {
+      width: 90px;  /* adjust as needed */
+      height: auto;
+      align-items: center;
+    }
+
+    /* Two-Column Container */
+    .columns {
+      display: flex;
+      flex-wrap: wrap; /* allows wrapping on smaller screens */
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .left-column, .right-column {
+      flex: 1;
+      min-width: 300px;
+      background-color: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #ccc;
+      /* Rounded corners */
+      border-radius: 8px;
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      background-color: #002855;
+      color: #fff;
+      padding: 1px;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      border-radius: 6px; /* match corner style if desired */
+    }
+    h2.h2i {
+      color: #fff;
+      padding: -5px;
+      margin-top: 2px;
+      margin-bottom: 0px;
+      font-size: 2.2rem;
+    /*  text-transform: uppercase; */
+      border-radius: 10px; /* match corner style if desired */
+    }
+
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      padding-top: 50px; /* Adjust this to move content up/down */
+      padding-bottom: 0px; /* Adjust this to move content up/down */
+    }
+
+    .contact-header {
+      margin-top: 10px;
+      margin-bottom: 0px;
+    }
+
+
+    /* Subheadings within columns */
+    h3 {
+      color: #002855;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Lists */
+    ul {
+      list-style: disc;
+      margin-left: 1.5rem;
+      margin-bottom: .4rem;
+    }
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Contact Info Block */
+    .contact-info p {
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+    .contact-info a {
+      color: #002855;
+      text-decoration: none;
+    }
+
+    /* Footer or Additional Info */
+    .footer-note {
+      width: 90%;
+      max-width: 700px;
+      margin: 20px auto;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Responsive Tweaks */
+    @media print {
+      .top-bar,
+      .header-images {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-wrapper">
+
+
+  <!-- HEADER with Logo and Company Name -->
+  <section class="header-wrapper">
+    <div class="header">
+      <!-- Replace with your actual logo if available -->
+      <img src="https://static.wixstatic.com/media/bd8f59_a98cbbcee1c84c4bae30bfbdd35cbc62~mv2.png/v1/fill/w_268,h_188,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Email%20Signature%20Logo_edited_edited_edite.png" alt="VeAssis Logo" class="logo"/>
+      
+  
+      <div class="header-content">
+        <div class="contact-header">
+          <h2 class="h2i"> Capability Statement </h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="header-wrapper">
+  <!-- Dark Bar with Website/Tagline -->
+  <div class="top-bar">
+    <strong>DUNS</strong><a>: 063826834 |</a>
+    <strong>CAGE</strong><a>:: 9R7C6 |</a>
+    <strong>UEI</strong><a>:: M3V5YJJ62QL5 |</a>
+    <strong><a>:NAICS: 561110, 541611, 561210, 561320, 561499 |</a>
+    <a href="https://www.veassis.com">www.veassis.com</a> 
+  </div>
+
+  </section>
+  <!-- CAPABILITY STATEMENT TITLE -->
+  <h2 class="cap-statement-title"></h2>
+
+  <!-- INTRODUCTION TEXT -->
+  <div class="intro">
+    <p>
+      VeAssis LLC is a Woman-Owned Small Business (WOSB) delivering 
+      administrative, operational, and technical consulting solutions.
+      With over 25 years of combined experience, we help organizations
+      streamline workflows, reduce overhead, and implement cutting-edge 
+      strategies—emphasizing excellence and innovation.
+    </p>
+  </div>
+
+  <!-- CERTIFICATION LOGOS (SDB, WBE, DBE, ACDBE) -->
+  <div class="certifications">
+    <!-- Replace these with your actual logo images -->
+    <img src="./dbe_logo_2.jpg" alt="SDE Logo" />
+    <img src="./SBE-Logo-cropped.jpg" alt="SDE Logo" />
+    <img src="wbe.webp" alt="WBE Logo" />
+    <img src="https://bizcentralusa.com/wp-content/uploads/2019/02/DBE_Cert.png" alt="DBE Logo" />
+    <img src="https://comptroller.texas.gov/purchasing/images/hub-logo.svg" alt="" />
+    <img src="./ACDBE-Certified.avif" alt="ACDBE Logo" />
+  </div>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <div class="columns">
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <!-- Core Competencies -->
+      <h2 class="section-title">Core Competencies</h2>
+      <ul>
+        <li><strong>Administrative Support Services</strong>
+          <ul>
+            <li>Calendar &amp; Email Management</li>
+            <li>Travel Coordination</li>
+            <li>Document Preparation &amp; Management</li>
+            <li>Meeting Coordination</li>
+          </ul>
+        </li>
+        <li><strong>Bookkeeping &amp; Data Analysis</strong>
+          <ul>
+            <li>QuickBooks Management</li>
+            <li>Data Entry &amp; Reporting</li>
+          </ul>
+        </li>
+        <li><strong>Client Relations</strong>
+          <ul>
+            <li>Virtual Receptionist Services</li>
+            <li>Contact Management &amp; Customer Service Support</li>
+          </ul>
+        </li>
+        <li><strong>Technical Consulting &amp; Engineering Solutions</strong>
+          <ul>
+            <li>Design Verification &amp; Validation</li>
+            <li>Scrum &amp; Agile Methodology</li>
+            <li>Test Planning &amp; Documentation</li>
+            <li>Process Optimization &amp; Efficiency Improvement</li>
+            <li>Innovative Technical Solutions</li>
+          </ul>
+        </li>
+        <li><strong>Project Management &amp; Strategic Planning</strong>
+          <ul>
+            <li>Strategic Planning &amp; Execution</li>
+            <li>Cross-Functional Team Leadership</li>
+            <li>Risk Management &amp; Mitigation</li>
+            <li>Resource Allocation &amp; Scheduling</li>
+            <li>Stakeholder Communication &amp; Reporting</li>
+            <li>Agile Project Delivery &amp; Workflow Optimization</li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Differentiators -->
+      <h2 class="section-title">Differentiators</h2>
+      <ul>
+        <li><strong>25+ Years of Expertise:</strong> 99% accuracy in executive scheduling.</li>
+        <li><strong>High-Impact Cost Savings:</strong> Negotiated vendor contracts &amp; reduced costs by ~20%.</li>
+        <li><strong>Compliance &amp; Data Accuracy:</strong> Created document systems with 100% compliance.</li>
+        <li><strong>Client Satisfaction &amp; Retention:</strong> 95% retention rate, positive feedback.</li>
+        <li><strong>Agile &amp; Predictive Project Management:</strong> Cut project overruns by 30%, improved forecasting by 25%.</li>
+        <li><strong>Scalable Team Management:</strong> Built &amp; led remote/onsite teams, raising operational efficiency.</li>
+        <li><strong>Advanced Data Analytics:</strong> Leveraged historical data for predictive models, boosting accuracy.</li>
+        <li><strong>Tech-Enhanced Operations:</strong> Skilled in automation, data analytics, &amp; PM tools for efficiency.</li>
+        <li><strong>Simple, Transparent, &amp; Accountable:</strong> Cost-effective solutions, open communication, defined metrics.</li>
+        <li><strong>Trustworthy:</strong> DBE, HUB, WBE, &amp; MBE credentials with a proven reliability track record.</li>
+      </ul>
+
+      <!-- Contact Information -->
+      <h2 class="section-title">Contact Information</h2>
+      <div class="contact-info">
+        <p>
+          <strong>Stephanie Lane (President)</strong><br>
+          Phone: (512) 508-3611<br>
+          Email: <a href="mailto:stephanie.lane@veassis.com">stephanie.lane@veassis.com</a>
+        </p>
+        <p>
+          <strong>Douglas Lane (Managing Director)</strong><br>
+          Phone: (512) 508-3307<br>
+          Email: <a href="mailto:doug.lane@veassis.com">doug.lane@veassis.com</a>
+        </p>
+        <p>
+          16637 Cordiller Dr. Round Rock, TX 78681 <br/>
+          <strong>Website:</strong> <a href="https://www.veassis.com">www.veassis.com</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+      <h2 class="section-title">Company Data</h2>
+      <p><strong>Woman-Owned Small Business (WOSB)</strong><br/><br/>
+
+      <h2>NAICS Codes</h2>
+      <ul>
+        <li>561110 - Office Administrative Services</li>
+        <li>561499 - All Other Business Support Services</li>
+        <li>541519 - Other Computer Related Services</li>
+        <li>561320 - Temporary Help Services</li>
+        <li>541611 - Admin &amp; General Management Consulting</li>
+        <li>541715 - R&amp;D (Design Verification, AI &amp; ML)</li>
+        <li>541512 - Computer Systems Design Services</li>
+        <li>541511 - Custom Computer Programming (Python, C, C++)</li>
+      </ul>
+
+      <h2 class="section-title">Past Performance</h2>
+      <ul>
+        <li><strong>Comprehensive Admin Support:</strong> Reduced scheduling errors by 30%, 95% client retention.</li>
+        <li><strong>AI-Driven Process Optimization:</strong> Predictive analytics boosted efficiency by 25%.</li>
+        <li><strong>Diverse Industry Expertise:</strong> Tech, healthcare, real estate, professional services.</li>
+        <li><strong>Client Relationship Management:</strong> 90%+ satisfaction via customized services.</li>
+        <li><strong>Dell Computers:</strong> Automated scheduling &amp; onboarding, zero conflicts, faster reporting.</li>
+        <li><strong>Intel (DFx Verification):</strong> Scaled remote team, cut overruns by 30%, &gt;$100M savings.</li>
+      </ul>
+     <!-- Detailed Past Performance -->
+      <h2 >Detailed Past Performance</h2>
+      <!-- Example 1 -->
+      <h3>1. Sulzer Carbomedics (Stephanie Lane)</h3>
+      <p><strong>Situation:</strong> Needed an event manager for 150+ reps to reduce logistical errors &amp; control costs.</p>
+      <p><strong>Task:</strong> Streamline international training events, including travel, invitations, &amp; materials.</p>
+      <p><strong>Action:</strong> Negotiated vendor contracts, implemented expense tracking, built a comprehensive event schedule.</p>
+      <p><strong>Result:</strong> Zero scheduling conflicts, 18% cost reduction, 29% higher participant satisfaction.</p>
+
+      <!-- Example 2 -->
+      <h3>2. Empire Communities (Stephanie Lane)</h3>
+      <p><strong>Situation:</strong> Weekly construction updates were inaccurate, causing confusion for realtors &amp; buyers.</p>
+      <p><strong>Task:</strong> Centralize data and ensure timely, error-free communication.</p>
+      <p><strong>Action:</strong> Deployed Google Docs tracking with a weekly audit process; consolidated multiple updates into one report.</p>
+      <p><strong>Result:</strong> 20% fewer errors, 15% fewer follow-up inquiries, 25% faster prep time.</p>
+
+      <!-- Example 3 -->
+      <h3>3. Dell Computers (Stephanie Lane)</h3>
+      <p><strong>Situation:</strong> Needed comprehensive executive &amp; HR administrative support for global teams &amp; new hires.</p>
+      <p><strong>Task:</strong> Coordinate complex travel, scheduling, &amp; onboarding processes while preserving confidentiality.</p>
+      <p><strong>Action:</strong> Standardized scheduling in Outlook, automated interview arrangements, &amp; streamlined onboarding logistics.</p>
+      <p><strong>Result:</strong> Zero scheduling conflicts, 15% faster expense reporting, 40% cut in onboarding delays.</p>
+
+      <!-- Example 4 -->
+      <h3>4. Intel – Design Verification Manager (Doug Lane)</h3>
+      <p><strong>Situation:</strong> Rapidly expanding DFx verification team needed Agile processes &amp; accurate forecasting.</p>
+      <p><strong>Task:</strong> Scale remote engineering team, reduce timeline overruns, improve planning accuracy.</p>
+      <p><strong>Action:</strong> Implemented Agile sprints, MS Project tracking, linear regression for forecasting, built team from 0 to 11 engineers.</p>
+      <p><strong>Result:</strong> 30% reduction in overruns, 25% better planning accuracy, saved &gt;$100M.</p>
+
+       </div>
+  </div>
+
+  <!-- Footer / Note -->
+  <div class="footer-note">
+    VeAssis LLC stands ready to deliver high-quality, efficient, and innovative solutions. 
+    Our DBE, HUB, WBE, and MBE certifications demonstrate our commitment to excellence, 
+    diversity, and customer success.
+  </div>
+ </div>
+
+ <script>
+  const backgroundImages = [
+    "https://static.wixstatic.com/media/00e2d1_7645d4fbf2e046d8843062ae550a230e~mv2.png/v1/fill/w_1024,h_769,fp_0.50_0.50,q_95,enc_auto/00e2d1_7645d4fbf2e046d8843062ae550a230e~mv2.png",
+    "https://static.wixstatic.com/media/00e2d1_19404b830b4049c0818a8c301b4154d8~mv2.webp/v1/fill/w_454,h_341,al_c,q_90,enc_auto/00e2d1_19404b830b4049c0818a8c301b4154d8~mv2.webp",
+    "https://static.wixstatic.com/media/00e2d1_281807c547ff4bd2aa8cdabd506177d0~mv2.webp/v1/fill/w_454,h_341,al_c,q_90,enc_auto/00e2d1_281807c547ff4bd2aa8cdabd506177d0~mv2.webp",
+    "https://static.wixstatic.com/media/bd8f59_6e61ff6f14964804b0889722d566d77a~mv2.png/v1/fill/w_454,h_341,fp_0.50_0.50,q_95,enc_auto/bd8f59_6e61ff6f14964804b0889722d566d77a~mv2.png",
+    "https://static.wixstatic.com/media/00e2d1_78c6a78140224c15a929e0fd4d3dd548~mv2.png/v1/fill/w_454,h_341,fp_0.50_0.50,q_95,enc_auto/00e2d1_78c6a78140224c15a929e0fd4d3dd548~mv2.png",
+    "https://static.wixstatic.com/media/00e2d1_3620069af2c349e6bbebd355b9902f50~mv2.png/v1/fill/w_454,h_341,fp_0.50_0.50,q_95,enc_auto/00e2d1_3620069af2c349e6bbebd355b9902f50~mv2.png"
+    ];
+
+  const header = document.querySelector('.header');
+  if (header) {
+    header.style.backgroundImage = `url("${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}")`;
+  }
+</script>
+</body>
+</html>

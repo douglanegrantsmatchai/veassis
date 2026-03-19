@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeAssis Capability Statement</title>
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+      }
+      .container {
+          display: grid;
+          grid-template-columns: 1fr 2fr;
+          gap: 20px;
+          padding: 20px;
+      }
+      .sidebar {
+          background-color: #f4f4f4;
+          padding: 20px;
+      }
+      .content {
+          padding: 20px;
+      }
+      h1, h2, h3 {
+          color: #002855;
+      }
+      .sidebar h2, .sidebar p {
+          color: #333;
+      }
+      .section-title {
+          background-color: #002855;
+          color: white;
+          padding: 10px;
+          text-align: center;
+      }
+      ul {
+          list-style-type: disc;
+          padding-left: 20px;
+      }
+      li {
+          margin-bottom: 10px;
+      }
+      .contact-info {
+          padding: 15px;
+          background-color: #002855;
+          color: white;
+      }
+      .contact-info a {
+          color: white;
+          text-decoration: none;
+      }
+      .main-title {
+          text-align: center;
+          font-size: 3rem;
+          color: #002855;
+          padding: 20px 0;
+      }
+      .intro-text {
+          max-width: 700px;
+          margin: 0 auto 20px auto;
+          text-align: center;
+          line-height: 1.5;
+      }
+      .detailed-past-performance h3 {
+          color: #002855;
+          margin-top: 1rem;
+      }
+      .detailed-past-performance p {
+          margin: 0.5rem 0;
+          line-height: 1.4;
+      }
+      .detailed-past-performance strong {
+          color: #002855;
+      }
+
+      /* 
+         Print-specific styles:
+         Hide elements you don't want to appear in the final printed document 
+         and expand the main content to full width.
+      */
+      .print-only {
+              display: none !important;
+      }
+
+      .print-company-data {
+              display: none !important;
+      }
+
+      @media print {
+          /* Hide the print button itself and any other non-print items */
+          button,
+          header,
+          footer,
+          .non-printable {
+              display: none !important;
+    		margin-bottom: 5px; /* Reduce bottom margin */
+          }
+
+          /* Hide side content or any detailed sections if not needed */
+          .sidebar,
+          .detailed-past-performance {
+              display: none !important;
+          }
+          
+	    .print-only{
+    		display: grid;
+          }
+
+	    .main-title-print {
+          	text-align: center;
+          	font-size: 2rem;
+          	color: #002855;
+          	padding: 20px 0;
+    		margin-bottom: 5px; /* Reduce bottom margin */
+      	 }
+
+          /* If you want to hide the code listings, uncomment or adjust these: */
+          /* .sidebar h2, .sidebar ul {
+              display: none !important;
+          } */
+
+          /* Adjust grid to single column for printing */
+          .container {
+              grid-template-columns: 1fr !important;
+          }
+
+          /* Make the content span the full width */
+          .printable-content {
+              width: 100% !important;
+              margin: 0 !important;
+              padding: 0 !important;
+              font-size: 8pt;
+          }
+
+	  .print-only {
+              display: grid !important;
+      	   }
+
+	   .print-company-data    {
+              font-size: 8pt;
+		   display: grid !important;
+           }
+
+        .container2 {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .column {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .column h2 {
+            margin-top: 0;
+            color: #002855;
+        }
+
+        .section-title {
+            background-color: #002855;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }m
+
+        .section-title2 {
+          padding: 5px;
+          line-height: .5; /* Adjust this to reduce spacing */
+    	  margin-bottom: 2px; /* Reduce bottom margin */
+          text-align: center;
+      }
+
+      .certification-logos {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          margin-top: 20px;
+          margin-bottom: 20px;
+      }
+
+      .certification-logo {
+          max-width: 150px;
+          height: auto;
+      }
+
+	.column p, .column ul li {
+    		line-height: 1.0; /* Adjust this to reduce spacing */
+    		margin-bottom: 5px; /* Reduce bottom margin */
+	}
+
+
+          /* General print-friendly defaults */
+          body {
+              margin: 0;
+              padding: 0;
+              font-size: 12pt;
+              color: #000;
+          }
+
+
+      }
+  </style>
+</head>
+<body>
+    <!-- Print Button -->
+    <button 
+      onclick="window.print()" 
+      style="position: fixed; top: 20px; right: 20px; padding: 10px 20px; background-color: #002855; color: white; border: none; cursor: pointer;"
+    >
+        Print This Page
+    </button>
+
+    <!-- Centered Title -->
+   
+    <div class="non-printable">
+    	<h1 class="main-title">VeAssis Capability Statement</h1>
+    </div>  
+    
+    <div class="print-only">
+    	<h4 class="main-title-print">VeAssis Capability Statement</h4>
+    </div>
+
+    <div class="printable-content">
+
+    <!-- Brief Company Introduction -->
+    <p class="intro-text">
+      VeAssis LLC is a Woman-Owned Small Business (WOSB) delivering administrative, operational, and technical consulting solutions. 
+    </p>
+      <div class="non-printable">
+    	<p class="intro-text">
+     		 With over 25 years of combined experience, we help organizations streamline workflows, reduce overhead, 
+        	and implement cutting-edge strategies—emphasizing excellence and innovation.
+    	</p>
+	</div>
+    </p>
+
+	<div class="print-company-data">
+		<div class="container2">
+		    <div class="column">
+		        <h2>Company Data</h2>
+		        <p>VeAssis, LLC is a Woman-Owned Small Business (WOSB)</p>
+		        <p><strong>Certified:</strong> DBE | HUB | WBE | MBE</p>
+		        <p><strong>UEI:</strong> M3V5YJJ62QL5</p>
+		        <p><strong>Cage:</strong> 9R7C6</p>
+		        <p><strong>D-U-N-S:</strong> 063826834</p>
+		    </div>
+		
+		    <div class="column">
+		        <h2>NAICS Codes</h2>
+		        <ul>
+		            <li>561110 - Office Administrative Services</li>
+		            <li>561499 - All Other Business Support Services</li>
+		            <li>541519 - Other Computer Related Services</li>
+		            <li>561320 - Temporary Help Services</li>
+		            <li>541611 - Administrative Management and General Management Consulting Services</li>
+		            <li>541715 - R&D (design verification, AI & ML)</li>
+		            <li>541512 - Computer Systems Design Services (database solutions)</li>
+		            <li>541511 - Custom Computer Programming (Python, C, C++)</li>
+		        </ul>
+		    </div>
+		</div>
+   
+        
+
+	<div class="container2">
+      <!-- Core Competencies -->
+	    <div class="column">
+
+       <h2 class="section-title">Core Competencies</h2>
+
+       <ul>
+
+          <li><strong>Administrative Support Services</strong>
+    <ul>
+        <li>Calendar &amp; Email Management</li>
+        <li>Travel Coordination</li>
+        <li>Document Preparation &amp; Management</li>
+        <li>Meeting Coordination</li>
+    </ul>
+</li>
+<li><strong>Bookkeeping &amp; Data Analysis</strong>
+    <ul>
+        <li>QuickBooks Management</li>
+        <li>Data Entry &amp; Reporting</li>
+    </ul>
+</li>
+<li><strong>Client Relations</strong>
+    <ul>
+        <li>Virtual Receptionist Services</li>
+        <li>Contact Management &amp; Customer Service Support</li>
+    </ul>
+</li>
+<li><strong>Technical Consulting &amp; Engineering Solutions</strong>
+    <ul>
+        <li>Design Verification &amp; Validation</li>
+        <li>Scrum &amp; Agile Methodology</li>
+        <li>Test Planning &amp; Documentation</li>
+        <li>Process Optimization &amp; Efficiency Improvement</li>
+        <li>Innovative Technical Solutions</li>
+    </ul>
+</li>
+<li><strong>Project Management &amp; Strategic Planning</strong>
+    <ul>
+        <li>Strategic Planning &amp; Execution</li>
+        <li>Cross-Functional Team Leadership</li>
+        <li>Risk Management &amp; Mitigation</li>
+        <li>Resource Allocation &amp; Scheduling</li>
+        <li>Stakeholder Communication &amp; Reporting</li>
+        <li>Agile Project Delivery &amp; Workflow Optimization</li>
+    </ul>
+</li>
+
+               </ul>
+
+           </li>
+
+       </ul>
+       </div> 
+       <!-- End Core Competencies -->
+
+	    <div class="column">
+
+      <!-- Past Performance (High-Level) -->
+      <h2 class="section-title">Past Performance</h2>
+      <ul>
+            <li><strong>Comprehensive Admin Support:</strong> Reduced scheduling errors by 30%, 95% client retention.</li>
+            <li><strong>AI-Driven Process Optimization:</strong> Predictive analytics boosted efficiency by 25%.</li>
+            <li><strong>Diverse Industry Expertise:</strong> Technology, healthcare, real estate, professional services.</li>
+            <li><strong>Client Relationship Management:</strong> 90%+ satisfaction via customized services.</li>
+			     <!-- Condensed highlights from detailed examples: -->
+			  <li><strong>Sulzer Carbomedics:</strong> Managed events for 150+ reps, cutting costs by 18% and boosting satisfaction by 29%.</li>
+			  <li><strong>Empire Communities:</strong> Centralized weekly construction updates, reducing errors by 20% and cutting prep time by 25%.</li>
+			  <li><strong>Dell Computers:</strong> Automated scheduling & onboarding for global teams, achieving zero scheduling conflicts and 15% faster expense reporting.</li>
+			  <li><strong>Intel (DFx Verification):</strong> Scaled a remote engineering team, reduced timeline overruns by 30%, saved over.</li>
+ 
+        </ul>
+      <!-- End Past Performance -->
+
+      <!-- Detailed Past Performance (4 Examples) -->
+        <div class="detailed-past-performance">
+      <h2 class="section-title">Detailed Past Performance</h2>
+          <!-- 1. Sulzer Carbomedics -->
+          <h3>1. Sulzer Carbomedics (Stephanie Lane)</h3>
+          <p><strong>Situation:</strong> Needed an event manager for 150+ representatives to reduce logistical errors and control costs.</p>
+          <p><strong>Task:</strong> Streamline international training events, including travel, invitations, and materials.</p>
+          <p><strong>Action:</strong> Negotiated vendor contracts, implemented expense tracking, and built a comprehensive event schedule.</p>
+          <p><strong>Result:</strong> Achieved zero scheduling conflicts, cut costs by 18%, and increased participant satisfaction by 29%.</p>
+
+          <!-- 2. Empire Communities -->
+          <h3>2. Empire Communities (Stephanie Lane)</h3>
+          <p><strong>Situation:</strong> Weekly construction updates were often inaccurate, causing confusion for realtors and buyers.</p>
+          <p><strong>Task:</strong> Centralize data and ensure timely, error-free communication.</p>
+          <p><strong>Action:</strong> Deployed Google Docs tracking with a weekly audit process, consolidating multiple updates into one report.</p>
+          <p><strong>Result:</strong> Reduced update errors by 20%, lowered follow-up inquiries by 15%, and cut prep time by 25%.</p>
+
+          <!-- 3. Dell Computers (Merged Admin/HR Example) -->
+          <h3>3. Dell Computers (Stephanie Lane)</h3>
+          <p><strong>Situation:</strong> Needed comprehensive executive and HR administrative support for global teams and new hires.</p>
+          <p><strong>Task:</strong> Coordinate complex travel, scheduling, and onboarding processes while preserving confidentiality.</p>
+          <p><strong>Action:</strong> Standardized scheduling in Outlook, automated interview arrangements, and streamlined onboarding logistics.</p>
+          <p><strong>Result:</strong> Achieved zero scheduling conflicts, 15% faster expense reporting, and a 20% rise in executive satisfaction—plus a 40% cut in onboarding delays.</p>
+
+          <!-- 4. Intel – Design Verification Manager (Doug Lane) -->
+          <h3>4. Intel – Design Verification Manager (Doug Lane)</h3>
+          <p><strong>Situation:</strong> A rapidly expanding DFx verification team required Agile processes and accurate project forecasting.</p>
+          <p><strong>Task:</strong> Improve workflow efficiency, cut timeline overruns, and build a predictive model for task completion.</p>
+          <p><strong>Action:</strong> Hired and managed a remote team of engineers, used Agile sprints, created MS Project tracking, and developed a linear regression model.</p>
+          <p><strong>Result:</strong> Scaled team from 0 to 11 engineers, reduced overruns by 30%, improved planning accuracy by 25%, and realized significant cost savings (>$100M).</p>
+      </div> 
+   </div> 
+   </div> 
+    
+             <h2 class="section-title2">Contact Information</h2>
+            <div class="contact-info">
+                <p><strong>Stephanie Lane (President)</strong><br>
+                  Phone: (512) 508-3611<br>
+                  Email: <a href="mailto:stephanie.lane@veassis.com">stephanie.lane@veassis.com</a>
+                </p>
+
+                <p><strong>Douglas Lane (Managing Director)</strong><br>
+                  Phone: (512) 508-3307<br>
+                  Email: <a href="mailto:doug.lane@veassis.com">doug.lane@veassis.com</a>
+                </p>
+
+                <p>16637 Cordiller Dr. Round Rock, TX 78681<br>
+                Website: <a href="https://www.veassis.com">www.veassis.com</a></p>
+            
+                <p style="margin-top: 5px;">
+                    <strong>VeAssis LLC stands ready to deliver high-quality, efficient, and innovative solutions.</strong><br>
+                    Our DBE, HUB, WBE, and MBE certifications demonstrate our commitment to excellence, diversity, and customer success.
+             </p>
+
+            
+            </div>
+            <!-- End Contact Information -->
+            
+            <!-- Certification Logos -->
+            <div class="certification-logos print-only">
+                <img src="we.webp" alt="Woman-Owned Business Enterprise Certified" class="certification-logo">
+                <img src="Screenshot 2025-03-24 at 9.06.08 AM.png" alt="Small Business Enterprise Certified" class="certification-logo">
+                <img src="DBE-Certified-logo.jpg" alt="Disadvantaged Business Enterprise Certified" class="certification-logo">
+            </div>
+    
+    </div>
+
+    <div class="container">
+        <!-- Sidebar Section -->
+        <div class="sidebar">
+            <h1>Company Data</h1>
+            <p><strong>VeAssis, LLC is a Woman-Owned Small Business (WOSB)</strong></p>
+            <p>Certified: DBE | HUB | WBE | MBE</p>
+            <p><strong>UEI:</strong> M3V5YJJ62QL5</p>
+            <p><strong>Cage:</strong> 9R7C6</p>
+            <p><strong>D-U-N-S:</strong> 063826834</p>
+            <h2>NAICS Codes</h2>
+            <ul>
+                <li>561110 - Office Administrative Services</li>
+                <li>561499 - All Other Business Support Services</li>
+                <li>541519 - Other Computer Related Services</li>
+                <li>561320 - Temporary Help Services</li>
+                <li>541611 - Administrative Management and General Management Consulting Services</li>
+                  <li>541715 - R&D (design verification, AI & ML)</li>
+                <li>541512 - Computer Systems Design Services (database solutions)</li>
+                <li>541511 - Custom Computer Programming (Python, C, C++)</li>
+            </ul>
+            <h2>UNSPSC Codes</h2>
+            <ul>
+                <li>80101507 - Virtual Assistant Services</li>
+                <li>80111600 - Business Administration Services</li>
+                <li>80161500 - Management Support Services</li>
+                <li>81112000 - Data Services</li>
+                <li>80171907 - CRM Services</li>
+                <li>82111500 - Writing and Transcription Services</li>
+            </ul>
+            <h2>NIGP CLASS Codes</h2>
+            <ul>
+                <li>961-02 - Administrative Services, All Kinds (Clerical, Secretarial, etc.)</li>
+                <li>962-16 - Clerical and Administrative Services (data entry, filing, typing, office support)</li>
+                <li>907-4000 - Engineering Services, Non-Licensed (Not Otherwise Classified), Including Consulting</li>
+                <li>918-42 - Engineering Consulting (incl. design and verification)</li>
+                <li>918-32 - Consulting Services (Management, Professional)</li>
+                <li>958-74 - Office Management Services</li>
+                <li>964-05 - Clerical, Temporary Staffing Services</li>
+                <li>925-33 - Engineering Services (Professional) - design and testing</li>
+                <li>925-45 - Engineering Services (design, development, testing, and evaluation)</li>
+                <li>918-28 - Computer Hardware Consulting</li>
+                <li>918-30 - Computer Network Consulting</li>
+                <li>918-29 - Computer Software Consulting</li>
+                <li>918-32 - Consulting in Data Processing/Programming</li>
+                <li>918-71 - IT Consulting</li>
+                <li>920-03 - Computer System Development Services</li>
+                <li>920-40 - Programming Services (Web, Mobile, Database Systems)</li>
+                <li>920-45 - Software Maintenance and Support</li>
+                <li>920-46 - Software Updating and Upgrade Services</li>
+                <li>920-07 - Applications Software Programming Services</li>
+            </ul>
+        </div>
+        <!-- End Sidebar Section -->
+
+        <!-- Main Content Section -->
+    
+      
+   
+    
+        <div class="non-printable">
+        <div class="content">
+            <!-- Core Competencies -->
+            <h2 class="section-title">Core Competencies</h2>
+            <ul>
+                <li><strong>Administrative Support Services</strong>
+    <ul>
+        <li>Calendar &amp; Email Management</li>
+        <li>Travel Coordination</li>
+        <li>Document Preparation &amp; Management</li>
+        <li>Meeting Coordination</li>
+    </ul>
+</li>
+<li><strong>Bookkeeping &amp; Data Analysis</strong>
+    <ul>
+        <li>QuickBooks Management</li>
+        <li>Data Entry &amp; Reporting</li>
+    </ul>
+</li>
+<li><strong>Client Relations</strong>
+    <ul>
+        <li>Virtual Receptionist Services</li>
+        <li>Contact Management &amp; Customer Service Support</li>
+    </ul>
+</li>
+<li><strong>Technical Consulting &amp; Engineering Solutions</strong>
+    <ul>
+        <li>Design Verification &amp; Validation</li>
+        <li>Scrum &amp; Agile Methodology</li>
+        <li>Test Planning &amp; Documentation</li>
+        <li>Process Optimization &amp; Efficiency Improvement</li>
+        <li>Innovative Technical Solutions</li>
+    </ul>
+</li>
+<li><strong>Project Management &amp; Strategic Planning</strong>
+    <ul>
+        <li>Strategic Planning &amp; Execution</li>
+        <li>Cross-Functional Team Leadership</li>
+        <li>Risk Management &amp; Mitigation</li>
+        <li>Resource Allocation &amp; Scheduling</li>
+        <li>Stakeholder Communication &amp; Reporting</li>
+        <li>Agile Project Delivery &amp; Workflow Optimization</li>
+    </ul>
+</li>
+            </ul>
+            <!-- End Core Competencies -->
+
+            <!-- Past Performance (High-Level) -->
+            <h2 class="section-title">Past Performance</h2>
+            <ul>
+                  <li><strong>Comprehensive Admin Support:</strong> Reduced scheduling errors by 30%, 95% client retention.</li>
+                  <li><strong>AI-Driven Process Optimization:</strong> Predictive analytics boosted efficiency by 25%.</li>
+                  <li><strong>Diverse Industry Expertise:</strong> Technology, healthcare, real estate, professional services.</li>
+                  <li><strong>Client Relationship Management:</strong> 90%+ satisfaction via customized services.</li>
+            </ul>
+            <!-- End Past Performance -->
+
+            <!-- Detailed Past Performance (4 Examples) -->
+              <div class="detailed-past-performance">
+            <h2 class="section-title">Detailed Past Performance</h2>
+                <!-- 1. Sulzer Carbomedics -->
+                <h3>1. Sulzer Carbomedics (Stephanie Lane)</h3>
+                <p><strong>Situation:</strong> Needed an event manager for 150+ representatives to reduce logistical errors and control costs.</p>
+                <p><strong>Task:</strong> Streamline international training events, including travel, invitations, and materials.</p>
+                <p><strong>Action:</strong> Negotiated vendor contracts, implemented expense tracking, and built a comprehensive event schedule.</p>
+                <p><strong>Result:</strong> Achieved zero scheduling conflicts, cut costs by 18%, and increased participant satisfaction by 29%.</p>
+
+                <!-- 2. Empire Communities -->
+                <h3>2. Empire Communities (Stephanie Lane)</h3>
+                <p><strong>Situation:</strong> Weekly construction updates were often inaccurate, causing confusion for realtors and buyers.</p>
+                <p><strong>Task:</strong> Centralize data and ensure timely, error-free communication.</p>
+                <p><strong>Action:</strong> Deployed Google Docs tracking with a weekly audit process, consolidating multiple updates into one report.</p>
+                <p><strong>Result:</strong> Reduced update errors by 20%, lowered follow-up inquiries by 15%, and cut prep time by 25%.</p>
+
+                <!-- 3. Dell Computers (Merged Admin/HR Example) -->
+                <h3>3. Dell Computers (Stephanie Lane)</h3>
+                <p><strong>Situation:</strong> Needed comprehensive executive and HR administrative support for global teams and new hires.</p>
+                <p><strong>Task:</strong> Coordinate complex travel, scheduling, and onboarding processes while preserving confidentiality.</p>
+                <p><strong>Action:</strong> Standardized scheduling in Outlook, automated interview arrangements, and streamlined onboarding logistics.</p>
+                <p><strong>Result:</strong> Achieved zero scheduling conflicts, 15% faster expense reporting, and a 20% rise in executive satisfaction—plus a 40% cut in onboarding delays.</p>
+
+                <!-- 4. Intel – Design Verification Manager (Doug Lane) -->
+                <h3>4. Intel – Design Verification Manager (Doug Lane)</h3>
+                <p><strong>Situation:</strong> A rapidly expanding DFx verification team required Agile processes, accurate project forecasting, and collaboration with the Design team to kick off Feature TR (Tech Readiness) activities.</p>
+                <p><strong>Task:</strong>  Staff and lead the Design Verification team, improve workflow efficiency, reduce timeline overruns, and collaborate with the Design team to document features, present feature fit, and define scope for Tech Readiness activities.</p>
+                <p><strong>Action:</strong> Hired and managed a remote team of engineers, implemented Agile sprints, created MS Project tracking systems, developed a linear regression model for forecasting, and worked closely with the Design team to document features and align on scope and readiness.</p>
+                <p><strong>Result:</strong> Scaled the team from 0 to 11 engineers, reduced timeline overruns by 30%, improved planning accuracy by 25%, and successfully kicked off Feature TR activities, ensuring alignment with design goals and achieving significant cost savings.</p>
+            </div>
+            <!-- End Detailed Past Performance Examples -->
+
+            <!-- Differentiators -->
+            <h2 class="section-title">Differentiators</h2>
+            <ul>
+                  <li><strong>25+ Years of Expertise:</strong> 99% accuracy in executive scheduling.</li>
+                  <li><strong>High-Impact Cost Savings:</strong> Negotiated vendor contracts &amp; reduced costs by ~20%.</li>
+                  <li><strong>Compliance &amp; Data Accuracy:</strong> Created document systems with 100% compliance.</li>
+                  <li><strong>Client Satisfaction &amp; Retention:</strong> 95% retention rate, positive feedback.</li>
+                <li><strong>Agile &amp; Predictive Project Management:</strong> Cut project overruns by 30% and improved forecasting by 25%.</li>
+                <li><strong>Scalable Team Management:</strong> Built &amp; led remote/onsite teams, raising operational efficiency.</li>
+                <li><strong>Advanced Data Analytics:</strong> Leveraged historical data for predictive models, boosting accuracy.</li>
+                <li><strong>Tech-Enhanced Operations:</strong> Skilled in automation, data analytics, &amp; PM tools for efficient service.</li>
+                <li><strong>Simple, Transparent, &amp; Accountable:</strong> Cost-effective solutions, open communication, defined metrics.</li>
+                <li><strong>Trustworthy:</strong> DBE, HUB, WBE, &amp; MBE credentials with a proven reliability track record.</li>
+            </ul>
+            <!-- End Differentiators -->
+
+            <!-- Contact Information -->
+            <h2 class="section-title">Contact Information</h2>
+            <div class="contact-info">
+                <p><strong>Stephanie Lane (President)</strong><br>
+                  Phone: (512) 508-3611<br>
+                  Email: <a href="mailto:stephanie.lane@veassis.com">stephanie.lane@veassis.com</a>
+                </p>
+
+                <p><strong>Douglas Lane (Managing Director)</strong><br>
+                  Phone: (512) 508-3307<br>
+                  Email: <a href="mailto:doug.lane@veassis.com">doug.lane@veassis.com</a>
+                </p>
+
+                <p>16637 Cordiller Dr. Round Rock, TX 78681<br>
+                Website: <a href="https://www.veassis.com">www.veassis.com</a></p>
+            </div>
+            <!-- End Contact Information -->
+
+            <p style="margin-top: 20px;">
+              <strong>VeAssis LLC stands ready to deliver high-quality, efficient, and innovative solutions.</strong><br>
+              Our DBE, HUB, WBE, and MBE certifications demonstrate our commitment to excellence, diversity, and customer success.
+            </p>
+        </div>
+        <!-- End Main Content Section -->
+         </div>
+      </div>
+    </div>
+</body>
+</html>

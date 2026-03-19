@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Badge Print</title>
+    <style>
+        style>
+        @page { size: 4in 6in; margin: 0; }
+        body {
+            width: 4in;
+            height: 6in;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #000;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Capability Statement Header Styles */
+        .header {
+            background-color: #1E2A45;
+            color: #ffffff;
+            padding: 10px 15px 15px 15px;
+            background-size: cover;
+            background-position: right top;
+            background-repeat: no-repeat;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .header img.logo {
+            height: 120px;
+            margin-right: 10px;
+        }
+        
+        .header-content {
+            flex-grow: 1;
+            margin-right: 90px; /* Space for the photo */
+        }
+        
+        .h2i {
+            color: #fff;
+            font-size: 1.2rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .header-photo {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+        }
+        
+        .header-photo img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        
+        .top-bar {
+            background-color: #444;
+            color: #fff;
+            padding: 5px;
+            font-size: 0.5rem;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .top-bar a {
+            color: #ffc;
+            font-size: 0.7rem;
+            text-decoration: none;
+        }
+        
+        /* Badge Content Styles */
+        .badge-content {
+            flex-grow: 1;
+            position: relative;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 110px);
+        }
+        
+        .logo img {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 125px;
+        }
+        
+        .name {
+            font-size: 45px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: right;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            font-size: 30px;
+            text-align: right;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .title {
+            font-size: 16px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        
+        .qr img {
+            position: absolute;
+            right: 13px;  
+            bottom: 170px;
+            width: 100px;
+            height: 100px;
+        }
+       
+        .certifications {
+            font-size: 20px;
+            text-align: left;
+            color: black;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            padding: 0 4px;
+            width: 63%;
+            left: 0;
+            box-sizing: border-box;
+            height: 30px;
+            font-weight: bold;
+            bottom: 240px;
+        }
+
+        .certs {
+            font-size: 14px;
+            text-align: left;
+            color: white;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            padding: 0 4px;
+            background-color: #0F2958;
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+            width: 63%;
+            left: 0;
+            box-sizing: border-box;
+            height: 30px;
+            bottom: 210px;
+        }
+        
+        .nigp {
+            font-size: 18px;
+            position: absolute;
+            left: 10px;  
+            bottom: 10px;  
+            text-align: left;
+            margin: 0 auto;
+            width: calc(100% - 20px);
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Capability Statement Header with Photo -->
+    <div class="header">
+        <img src="https://static.wixstatic.com/media/bd8f59_a98cbbcee1c84c4bae30bfbdd35cbc62~mv2.png/v1/fill/w_268,h_188,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Email%20Signature%20Logo_edited_edited_edite.png" 
+             alt="VeAssis Logo" class="logo"/>
+        <div class="header-photo">
+            <img src="./stephanie.jpg" alt="Stephanie Lane">
+        </div>
+    </div>
+    
+    <div class="top-bar">
+        <strong>DUNS</strong><a>: 063826834 |</a>
+        <strong>CAGE</strong><a>: 9R7C6 |</a>
+        <strong>UEI</strong><a>: M3V5YJJ62QL5 |</a>
+        <a href="https://www.veassis.com">www.veassis.com</a>
+    </div>
+    
+    <!-- Badge Content -->
+    <div class="badge-content">
+        <div class="name">Stephanie Lane</div>
+        <div class="title">Owner / CEO</div>
+        <div class="company">VeAssis, LLC</div>
+        <div class="certifications"> 
+            Certifications: <br>
+        </div>
+        <div class="certs">
+            DBE | HUB | WBE | MBE | ACDBE
+        </div>
+        <div class="qr">
+            <img src="./qr-code.png" alt="QR Code">
+        </div>
+        <div class="nigp">
+            <strong>NIGP Codes</strong><br>
+            <strong>918-75</strong> - Management Consulting<br>
+            <strong>961-30</strong> - Employment Agency & Search Firm<br>
+            <strong>918-06</strong> - Administrative Consulting Services<br>
+            <strong>918-66</strong> - HR Consulting<br>
+            <strong>958-26</strong> - Construction Management Services<br>
+            <strong>958-78</strong> - Property Management Services<br>
+            <strong>962-69</strong> - Personnel Services, Temporary<br>
+        </div>
+    </div>
+</body>
+</html>
