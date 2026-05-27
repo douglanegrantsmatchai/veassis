@@ -92,18 +92,40 @@
     .privacy-content { max-width: 900px; margin: 3rem auto; padding: 0 32px; line-height: 1.8; }
     .privacy-content h2 { margin-top: 2rem; margin-bottom: 1rem; color: var(--navy); font-family: 'Lato', sans-serif; font-weight: 700; }
     .privacy-content h3 { margin-top: 1.5rem; color: var(--navy); font-family: 'Lato', sans-serif; font-weight: 700; }
-    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
     @media (max-width: 900px) { .pricing-grid { grid-template-columns: repeat(2,1fr); } .features-inner { grid-template-columns: 1fr; max-width: 340px; } }
     @media (max-width: 768px) {
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
-      .hero-content h1 { font-size: 24px; }
-      .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      .page-header { padding: 32px 16px; }
+      .page-header h1 { font-size: 28px; }
+      .privacy-content { padding: 0 16px; }
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
+    @media (max-width: 480px) { html { font-size: 100%; } }
   </style>
 </head>
 <body>
@@ -128,7 +150,7 @@
       </li>
       <li class="has-dropdown"><a href="services.html">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
+          <a href="services.html">AI Consulting Services</a>
           <a href="#">Get DBE Sub List</a>
           <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
           <a href="#">DBE Pre-Award Service</a>
@@ -218,15 +240,36 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2023 VeAssis, LLC</p>
+    <p>© 2026 VeAssis, LLC</p>
     <a href="#" class="footer-login">Client Log In</a>
   </div>
 </footer>
 
 <script>
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
+(function() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+  dropdownParents.forEach(function(li) {
+    var trigger = li.querySelector('a, span');
+    trigger.addEventListener('click', function(e) {
+      if (window.getComputedStyle(hamburger).display === 'none') return;
+      if (li.classList.contains('dropdown-open')) {
+        li.classList.remove('dropdown-open'); e.preventDefault();
+      } else {
+        dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+        li.classList.add('dropdown-open'); e.preventDefault();
+      }
+    });
   });
+  document.addEventListener('click', function(e) {
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      navLinks.classList.remove('open');
+      dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -299,6 +299,26 @@
         width: 30px !important;
       }
 
+      body.color-print .hgacbuy-badge-logo {
+        height: 28px !important;
+        width: auto !important;
+        min-width: 1in !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .hgacbuy-company-data-logo {
+        height: 24px !important;
+        width: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.color-print .hgacbuy-disclaimer {
+        font-size: 8pt;
+        color: #555;
+      }
+
       body.color-print .columns {
         gap: 8px !important;
         margin-top: 8px !important;
@@ -407,6 +427,25 @@
       body.grayscale-print .certifications img {
         width: 30px;
       }
+
+      body.grayscale-print .hgacbuy-badge-logo {
+        content: url('img/hgacbuy/HGACBuy-Logo-Black.png');
+        height: auto;
+        width: 1in;
+        filter: grayscale(100%);
+      }
+
+      body.grayscale-print .hgacbuy-company-data-logo {
+        content: url('img/hgacbuy/HGACBuy-Logo-Black.png');
+        height: auto;
+        width: 1in;
+        filter: grayscale(100%);
+      }
+
+      body.grayscale-print .hgacbuy-disclaimer {
+        font-size: 8pt;
+        color: #555;
+      }
     
       body.grayscale-print .footer-note {
         font-size: 10px;
@@ -480,6 +519,14 @@
       }
     }
   </style>
+<style>
+  html {
+    font-size: 112.5%; /* scales all rem-based fonts up ~12.5% */
+  }
+  body {
+    font-size: 1rem;
+  }
+</style>
 </head>
 <body>
 
@@ -524,13 +571,13 @@
     <strong>DUNS:</strong> 063826834 | 
     <strong>CAGE:</strong> 9R7C6 | 
     <strong>UEI:</strong> M3V5YJJ62QL5 | 
-    <strong>NAICS:</strong> 561110, 541611, 561320, 561499
+    <strong>NAICS:</strong> 561110, 541611, 561320, 561499, 541512
   </div>
 
   <!-- INTRODUCTION TEXT -->
   <div class="intro">
     <p>
-      VeAssis LLC delivers administrative, operational, and technical consulting solutions to federal agencies, state and local governments, and private sector organizations. With over 25 years of experience, we help organizations streamline workflows, reduce overhead costs, and implement efficient solutions to improve performance, scalability, and compliance.
+      VeAssis LLC delivers AI Consulting Services, technical consulting solutions, and administrative services to federal agencies, state and local governments, and private sector organizations. With over 25 years of experience, we help organizations streamline workflows, reduce overhead costs, and implement efficient solutions to improve performance, scalability, and compliance.
     </p>
   </div>
 
@@ -543,7 +590,20 @@
     <img src="https://comptroller.texas.gov/purchasing/images/hub-logo.svg" alt="HUB Logo" />
     <img src="./img/ACDBE-Certified.avif" alt="" />
     <div style="transform: scale(0.53); transform-origin: left;"><div data-iframe-width="104" data-iframe-height="137" data-share-badge-id="9c6bab74-48f7-4bea-90ef-d6695ffed06b" data-share-badge-host="https://www.credly.com"></div></div>
+    <!-- HGACBuy co-brand logo — Primary variant for white/light background -->
+    <a href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="HGACBuy Contract AI05-26 — Available through HGACBuy, a nationwide cooperative purchasing program.">
+      <img
+        src="img/hgacbuy/HGACBuy-Logo-Primary.png"
+        alt="HGACBuy Cooperative Purchasing Program"
+        class="hgacbuy-badge-logo"
+        style="width: 160px; height: auto;"
+      />
+    </a>
   </div>
+  <p style="text-align: center; font-size: 12px; margin-top: 10px;">VeAssis LLC is enrolled in the AWS Partner Network (APN) Services Path.</p>
 
   <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 
@@ -554,6 +614,7 @@
       <!-- Core Competencies -->
       <h2 class="section-title">Core Competencies</h2>
       <ul>
+	<li><strong>AI Consulting and Implementation Services</strong> including AI strategy, machine learning model development, retrieval-augmented generation (RAG) systems, and intelligent automation for enterprise and public sector clients</li>
         <li><strong>Administrative Support Services</strong> including data analytics, reporting, calendar management, and document preparation</li>
         <li><strong>DBE Compliance Management</strong> support for agencies, prime contractors, and subcontractors</li>
         <li><strong>Technical Consulting and Engineering</strong> using Scrum/Agile methodology</li>
@@ -563,53 +624,124 @@
         <li><strong>Fractional CTO Services </strong> including technology strategy, digital transformation, and IT leadership for growing organizations</li>
         <li><strong>Corporate Event Planning and Management </strong> from concept to execution, including virtual and hybrid events</li>
       </ul>
-     
-      <!-- Differentiators -->
-      <h2 class="section-title">Differentiators</h2>
-      <ul>
-        <li><strong>25+ Years of Deep Experience:</strong> Subject matter expertise in federal certification requirements and compliance across all DBE certifications including HUB, WBE, and MBE</li>
-        <li><strong>DBE Compliance-as-a-Service Platform:</strong> Plug-and-play solution with API integration, IT environment friendly and secure</li>
-        <li><strong>End-to-End Partnership:</strong> Augment customer teams from project start through implementation and beyond</li>
-        <li><strong>Proven Cost Savings:</strong> Negotiated vendor contracts reducing costs by 20%, cut project overruns by 30%</li>
-        <li><strong>Industry Certifications:</strong> <a href="https://verify.skilljar.com/c/a5nnsaqavj88">Procore Certified Project Manager</a>, Agile/Scrum methodology expert</li>
-        <li><strong>Compliance Auditing:</strong> Schedule and conduct comprehensive DBE compliance audits</li>
-      </ul>
+    
 
-      <!-- Payment Options -->
-      <div class="payment-options">
-        <strong>Payment Options:</strong> Credit Card | ACH | Government Credit Card
-      </div>
+
+<!-- Differentiators -->
+<h2 class="section-title">Differentiators</h2>
+<ul>
+  <li><strong>Certified AI Partner Ecosystem:</strong> Active member of the Microsoft AI Cloud Partner Program (MPN ID: 7096766), AWS Partner Network, and NVIDIA Inception Program -- providing clients access to enterprise AI platforms, priority support, and emerging model capabilities</li>
+  <li><strong>Proprietary AI Products:</strong> Developers of GrantsMatch.ai and ScopeBase.ai -- purpose-built AI tools that demonstrate real-world applied AI experience beyond consulting</li>
+  <li><strong>NVIDIA-Certified AI Expertise:</strong> Credentialed in Building RAG Agents with LLMs (NVIDIA Deep Learning Institute), with hands-on experience in retrieval-augmented generation, agentic AI systems, and large language model deployment</li>
+  <li><strong>HGACBuy Contract Vehicle:</strong> VeAssis LLC is an awarded supplier under HGACBuy Contract AI05-26 for AI Consulting Services -- enabling streamlined, competitively priced procurement. Eligible agencies may be able to engage VeAssis through the HGACBuy cooperative purchasing program according to their own procurement policies.</li>
+  <li><strong>Woman-Owned AI Consulting Firm:</strong> Certified DBE, HUB, WBE, MBE, ACDBE, and WOSB -- one of very few AI consulting firms combining technical depth with the full range of supplier diversity certifications</li>
+  <li><strong>Strategic Advisor Model:</strong> VeAssis serves as prime and client-facing lead on all engagements, with a curated network of vetted subcontractors handling execution -- clients get senior-level strategy and accountability throughout</li>
+  <li><strong>End-to-End Partnership:</strong> Augment customer teams from project start through implementation and beyond, including governance, compliance, training, and knowledge transfer</li>
+  <li><strong>DBE Compliance Expertise:</strong> 25+ years of subject matter expertise in federal certification requirements and compliance across all DBE certifications including HUB, WBE, and MBE</li>
+</ul>
+
+<!-- Payment Options -->
+<div class="payment-options">
+  <strong>Payment Options:</strong> Credit Card | ACH | Government Credit Card
+</div>
+
+
     </div>
 
     <!-- RIGHT COLUMN -->
     <div class="right-column">
       <h2 class="section-title">Company Data</h2>
+      <!-- HGACBuy inline logo — Primary variant for light background -->
+      <div style="margin-bottom: 8px;">
+        <a href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525" target="_blank" rel="noopener noreferrer">
+          <img
+            src="img/hgacbuy/HGACBuy-Logo-Primary.png"
+            alt="HGACBuy Cooperative Purchasing Program"
+            class="hgacbuy-company-data-logo"
+            style="width: 140px; height: auto;"
+          />
+        </a>
+      </div>
       <p><strong>Woman-Owned Small Business (WOSB)</strong><br/>
-      <strong>DBE | HUB | WBE | MBE | SBE | ACDBE Certified</strong></p>
+      <strong>DBE | HUB | WBE | MBE | SBE | ACDBE Certified</strong><br/>
+      <strong>HGACBuy Contract AI05-26</strong>: AI Consulting Services (Awarded 2026)<br/>
+      <span style="font-size: 0.85em; color: #555;">
+        Available through HGACBuy, a nationwide cooperative purchasing program.
+        Available to eligible HGACBuy member agencies nationwide.
+      </span></p>
 
-      <h3>NAICS Codes</h3>
-      <ul>
-        <li>561110 - Office Administrative Services</li>
-        <li>541611 - Admin and General Management Consulting</li>
-        <li>561320 - Temporary Help Services</li>
-        <li>561499 - All Other Business Support Services</li>
-        <li>561920 - Convention and Trade Show Organizers</li>
-      </ul>
 
-      <h3>NIGP Codes</h3>
-      <ul>
-        <li>92558 - Administrative Services</li>
-        <li>92040 - Consulting Services, Management</li>
-        <li>96710 - Temporary Personnel Services</li>
-      </ul>
+<h3>NAICS Codes</h3>
+<ul>
+  <li>541511 - Custom Computer Programming Services</li>
+  <li>541512 - Computer Systems Design Services (AI Consulting)</li>
+  <li>541519 - Other Computer Related Services</li>
+  <li>518210 - Computing Infrastructure Providers, Data Processing & Web Hosting</li>
+  <li>541611 - Admin and General Management Consulting</li>
+  <li>561110 - Office Administrative Services</li>
+  <li>561320 - Temporary Help Services</li>
+  <li>561499 - All Other Business Support Services</li>
+  <li>561920 - Convention and Trade Show Organizers</li>
+  <li>611420 - Computer Training</li>
+</ul>
+<h3>NIGP Codes</h3>
+<ul>
+  <li>20858 - Computer Systems Design and Programming</li>
+  <li>20882 - Computer Programming Services</li>
+  <li>92040 - Consulting Services, Management</li>
+  <li>92046 - Consulting Services, Technical</li>
+  <li>92558 - Administrative Services</li>
+  <li>91809 - Training, Computer</li>
+  <li>96710 - Temporary Personnel Services</li>
+</ul>
+
 
       <h2 class="section-title">Past Performance</h2>
+      <p><strong>AI Production Systems (VeAssis Proprietary):</strong></p>
       <ul>
-        <li><strong>State and Private Industry:</strong> Successfully delivered comprehensive administrative support services, achieving 99% accuracy in executive scheduling and 95% client retention rate</li>
+        <li><strong>GrantsMatch.ai</strong>: AI-powered federal grant discovery platform. Integrates NLP custom matching, Python/PHP backend, and OpenAI GPT APIs to match organizations with federal grant opportunities in real time. Active production system.</li>
+        <li><strong>ScopeBase.ai</strong>: Multi-agent AI orchestration platform built on CrewAI framework. Coordinates multiple specialized AI agents for automated scope analysis, compliance review, and document processing workflows.</li>
+        <li><strong>BuzzStrike.co</strong>: AI-powered social engagement platform. Integrates AI-driven content and response automation using Python backend and Ruby/Sinatra stack.</li>
+        <li><strong>KKAI Workflow Automation</strong>: AI-based automation system integrating Slack, Asana, and email. Developed and deployed by VeAssis CTO Douglas Lane. Automates task routing, team notifications, and project tracking using AI-driven decision logic.</li>
+      </ul>
+      <p><strong>State and Private Industry:</strong> Successfully delivered comprehensive administrative support services, achieving 99% accuracy in executive scheduling and 95% client retention rate</p>
+      <ul>
         <li><strong>Intel Corporation (DFx Verification):</strong> Scaled remote engineering team from 0 to 11 members, implemented Agile workflows, delivered >$100M in cost savings through linear regression forecasting model</li>
         <li><strong>Dell Technologies:</strong> Automated scheduling and onboarding processes, eliminated scheduling conflicts, accelerated reporting capabilities</li>
         <li><strong>Multi-Sector Experience:</strong> Proven track record across technology, healthcare, real estate, and professional services with 90%+ client satisfaction</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- AI Technology Stack -->
+  <div style="background-color: #f9f9f9; padding: 12px; border: 1px solid #ccc; border-radius: 8px; margin-top: 15px;">
+    <h2 class="section-title">AI Technology Stack</h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 300px;">
+        <h3>Large Language Models</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">OpenAI GPT APIs, NVIDIA NIM (Llama-4 Maverick, Llama-3), Hugging Face Transformers, Ollama (local LLM hosting on Apple Silicon)</p>
+        <h3>AI Frameworks</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">CrewAI (multi-agent orchestration), TensorRT-LLM (optimized inference), Gradio (AI interfaces), Docker (LLM/NIM deployment)</p>
+        <h3>Proprietary Platforms</h3>
+        <ul style="font-size: 12px;">
+          <li>GrantsMatch.ai: AI federal grant discovery platform</li>
+          <li>ScopeBase.ai: CrewAI multi-agent orchestration system</li>
+          <li>BuzzStrike.co: AI-powered social engagement platform</li>
+          <li>KKAI: Slack/Asana/email AI workflow automation</li>
+        </ul>
+      </div>
+      <div style="flex: 1; min-width: 300px;">
+        <h3>Data & ML</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">Python (pandas, NumPy), NLP custom matching, AI automation agents, MySQL, custom ETL pipelines</p>
+        <h3>Cloud & Infrastructure</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">AWS, Google Cloud, Azure, Linux/Ubuntu servers, Cloudflare (firewall/DNS/DDoS), SSL/TLS</p>
+        <h3>Cloud Services</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">AWS Cloud Architecture and Migration Services</p>
+        <h3>Security & Compliance</h3>
+        <p style="font-size: 12px; margin-bottom: 8px;">Wordfence, Cloudflare WAF, CMMC compliance training, SSL/TLS, API proxy/firewall</p>
+        <h3>Integrations</h3>
+        <p style="font-size: 12px;">Slack, Asana, HubSpot, Microsoft 365, Google Workspace, NVIDIA NIM API, Hugging Face API, DocuSign</p>
+      </div>
     </div>
   </div>
 

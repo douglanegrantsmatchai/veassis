@@ -45,13 +45,45 @@
     .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
     .footer-login:hover { color: var(--white); }
-    @media (max-width: 768px) {
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      /* ── NAV ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      /* ── PAGE ── */
+      .page-intro { padding: 40px 16px 32px; }
+      .page-intro h1 { font-size: 22px; }
+      .gallery-section { padding: 0 16px 48px; }
+      .featured-cert { padding: 0 16px 32px; }
+      .section-label { padding: 0 16px 12px; }
+      /* ── FOOTER ── */
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      html { font-size: 100%; }
     }
 
     .page-intro { max-width: 900px; margin: 0 auto; padding: 64px 40px 48px; }
@@ -72,7 +104,41 @@
     .featured-cert { max-width: 1100px; margin: 0 auto; padding: 0 40px 40px; }
     .featured-cert img { max-width: 720px; width: 100%; box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
     .section-label { max-width: 1100px; margin: 0 auto; padding: 0 40px 16px; font-size: 18px; font-weight: 700; color: var(--navy); font-family: 'Lato', sans-serif; }
-</style>
+
+    /* NVIDIA cert card styles */
+    .nvidia-cert-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 48px;
+    }
+    .nvidia-cert-card img {
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+      border: 1px solid #e8e8e8;
+      display: block;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .nvidia-cert-card img:hover {
+      box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+    }
+    .nvidia-cert-meta {
+      max-width: 720px;
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--light-gray);
+      border-left: 4px solid #76b900; /* NVIDIA green */
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .nvidia-cert-meta strong { color: var(--text-dark); }
+  </style>
+  <style>
+    html { font-size: 112.5%; }
+    body { font-size: 1rem; }
+  </style>
 </head>
 <body>
 
@@ -97,7 +163,7 @@
       </li>
       <li class="has-dropdown"><a href="services.html">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
+          <a href="services.html">AI Consulting Services</a>
           <a href="#">Get DBE Sub List</a>
           <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
           <a href="#">DBE Pre-Award Service</a>
@@ -113,18 +179,89 @@
       </li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Schedule a Consultation</a>
   </div>
 </header>
 
 
 <div class="page-intro">
   <h1>Trained for Mastery, Certified for Results</h1>
-  <p>At VeAssis LLC, continuous learning is woven into our culture. Our professionals pursue rigorous, industry‑recognized training programs—earning credentials such as Procore Project Manager, PMP, and Microsoft 365 certifications—so that every client engagement benefits from proven methods, cutting‑edge tools, and uncompromising quality. Explore the certifications that power our performance below.</p>
+  <p>At VeAssis LLC, continuous learning is woven into our culture. Our professionals pursue rigorous, industry-recognized training programs (earning credentials such as Procore Project Manager, PMP, and Microsoft 365 certifications) so that every client engagement benefits from proven methods, cutting-edge tools, and uncompromising quality. Explore the certifications that power our performance below.</p>
 </div>
+
+<!-- UT Austin AI PGP -->
+<div style="background:var(--light-gray);padding:32px;border-left:4px solid var(--gold);margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto;">
+  <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Post Graduate Program in Artificial Intelligence for Leaders</h3>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Institution:</strong> The University of Texas at Austin, McCombs School of Business</p>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Recipient:</strong> Douglas Lane, CTO &amp; Managing Director</p>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Awarded:</strong> February 2024</p>
+  <p style="font-size:14px;color:var(--text-mid);"><strong>Presented by:</strong> Texas Executive Education (Faculty Director: Kumar Muthuraman, Ph.D., Business Analytics and AI Programs)</p>
+</div>
+
+<!-- Microsoft AI Cloud Partner Program -->
+<div style="background:var(--light-gray);padding:32px;border-left:4px solid var(--gold);margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto;">
+  <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Microsoft AI Cloud Partner Program</h3>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Status:</strong> Active Member</p>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>MPN ID:</strong> 7096766</p>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Registered:</strong> March 29, 2026</p>
+  <p style="font-size:14px;color:var(--text-mid);"><strong>Access:</strong> Microsoft Azure, Microsoft 365, Dynamics 365, and Power Platform. Member of the largest partner ecosystem in the world — 400,000 strong.</p>
+</div>
+
+<!-- NVIDIA Inception Program -->
+<div style="background:var(--light-gray);padding:32px;border-left:4px solid var(--gold);margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto;">
+  <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">NVIDIA Inception Program</h3>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Status:</strong> Active Member</p>
+  <p style="font-size:14px;color:var(--text-mid);">Access to cutting-edge AI technologies, LLMs, GPU infrastructure, and enterprise AI inference tools for innovative AI/ML implementations.</p>
+</div>
+
+<!-- AWS Partner Network -->
+<div style="background:var(--light-gray);padding:32px;border-left:4px solid var(--gold);margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto;">
+  <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">AWS Partner Network</h3>
+  <p style="font-size:14px;color:var(--text-mid);margin-bottom:4px;"><strong>Status:</strong> Enrolled Member</p>
+  <p style="font-size:14px;color:var(--text-mid);">VeAssis LLC is enrolled in the AWS Partner Network (APN) Services Path.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- NVIDIA Certificate of Competency – Building RAG Agents with LLMs (NEW) -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-label" style="padding-top:16px;">NVIDIA Certificate of Competency</div>
+<div class="nvidia-cert-card">
+  <img
+    src="img/nvidia-building-rag-agents-cert.png"
+    alt="NVIDIA Certificate of Competency – Building RAG Agents with LLMs, awarded to Doug Lane"
+    onclick="openLb(this)"
+  >
+  <div class="nvidia-cert-meta">
+    <strong>Building RAG Agents with LLMs</strong><br>
+    Issued by <strong>Howard Wright</strong>, Vice President, NVIDIA &nbsp;·&nbsp;
+    Issue Date: <strong>April 4, 2026</strong><br>
+    Certification ID: 9A9wk3oWSm2biaxm5icB-g
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- NVIDIA Certificate of Competency – Building Agentic AI Applications with LLMs (NEW) -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="nvidia-cert-card">
+  <img
+    src="img/nvidia-building-agentic-ai-applications-with-llms.png"
+    alt="NVIDIA Certificate of Competency – Building Agentic AI Applications with Large Language Models, awarded to Doug Lane"
+    onclick="openLb(this)"
+  >
+  <div class="nvidia-cert-meta">
+    <strong>Building Agentic AI Applications with Large Language Models</strong><br>
+    Issued by <strong>Howard Wright</strong>, Vice President, NVIDIA &nbsp;·&nbsp;
+    Issue Date: <strong>April 8, 2026</strong><br>
+    Certification ID: 870KFkyMTKSFQgRX2Zі5yQ
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════════ -->
+
+<!-- PMP -->
 <div class="section-label">PMP Certification</div>
 <div style="transform: scale(0.80); transform-origin: left;" class="featured-cert"><img src="project-management-professional-pmp (1).png" alt="PMP Certification"></div>
 <div class="featured-cert"><a href="Certificate_PMI_PMP_11320295_03162026.pdf" target="_blank" style="display: inline-block; padding: 20px 40px; background: var(--navy); color: var(--white); text-decoration: none; font-weight: 700; font-family: 'Lato', sans-serif; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.2s;" onmouseover="this.style.background='var(--navy-mid)'" onmouseout="this.style.background='var(--navy)'">View PMP Certificate (PDF)</a></div>
+
+<!-- Procore -->
 <div class="section-label">Procore Certification</div>
 <div class="featured-cert"><img src="img/pro-cert-featured.png" alt="Procore Certification"></div>
 <section class="gallery-section">
@@ -168,6 +305,7 @@
   <div class="masonry-item"><img src="img/pro-cert37.png" alt="Professional Certification" onclick="openLb(this)"></div>
   </div>
 </section>
+
 <div class="lightbox" id="lb">
   <span class="lb-close" onclick="closeLb()">&times;</span>
   <img src="" id="lbImg" alt="">
@@ -196,14 +334,35 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2023 VeAssis, LLC</p>
+    <p>© 2026 VeAssis, LLC</p>
     <a href="#" class="footer-login">Client Log In</a>
   </div>
 </footer>
 <script>
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
+(function() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+  dropdownParents.forEach(function(li) {
+    var trigger = li.querySelector('a, span');
+    trigger.addEventListener('click', function(e) {
+      if (window.getComputedStyle(hamburger).display === 'none') return;
+      if (li.classList.contains('dropdown-open')) {
+        li.classList.remove('dropdown-open'); e.preventDefault();
+      } else {
+        dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+        li.classList.add('dropdown-open'); e.preventDefault();
+      }
+    });
   });
+  document.addEventListener('click', function(e) {
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      navLinks.classList.remove('open');
+      dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+    }
+  });
+})();
 </script>
 
 </body>

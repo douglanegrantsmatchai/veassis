@@ -46,15 +46,49 @@
     .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
     .footer-login:hover { color: var(--white); }
-    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
-    @media (max-width: 768px) {
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
-      .page-hero h1 { font-size: 26px; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      /* ── NAV ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      /* ── PAGE HERO ── */
+      .page-hero { padding: 40px 16px; }
+      .page-hero h1 { font-size: 24px; }
+      /* ── CONTENT ── */
+      .page-content { padding: 40px 16px; }
+      /* ── INLINE GRID OVERRIDES ── */
+      [style*="grid-template-columns:1fr 1fr"],
+      [style*="grid-template-columns: 1fr 1fr"] { display: block !important; }
+      [style*="grid-template-columns:1fr 1fr"] > div,
+      [style*="grid-template-columns: 1fr 1fr"] > div { margin-bottom: 24px; }
+      /* ── FOOTER ── */
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      html { font-size: 100%; }
     }
   </style>
 </head>
@@ -81,7 +115,7 @@
       </li>
       <li class="has-dropdown"><a href="services.html">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
+          <a href="services.html">AI Consulting Services</a>
           <a href="#">Get DBE Sub List</a>
           <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
           <a href="#">DBE Pre-Award Service</a>
@@ -97,7 +131,7 @@
       </li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Schedule a Consultation</a>
   </div>
 </header>
 
@@ -112,8 +146,8 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:56px;">
       <div>
         <h2 style="font-family:'Lato',sans-serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:16px;">Why Work With Us</h2>
-        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">At VeAssis LLC, we pride ourselves on over 25 years of industry experience, providing top-tier administrative services to help small businesses thrive. Our expertise in virtual executive administrative assistance and related semi-technical services sets us apart in our field.</p>
-        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">We believe in building a diverse, talented team of professionals who are passionate about making a real difference for small businesses and entrepreneurs.</p>
+        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">At VeAssis LLC, we are building one of the nation's leading woman-owned AI consulting practices for government clients. Operating under HGACBuy Contract AI05-26, we serve government agencies, universities, and non-profits with AI system design, data modeling, governance, and training services.</p>
+        <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">We believe in building a diverse, talented team of AI professionals who are passionate about making a real difference for government agencies and public institutions.</p>
         <div style="background:var(--light-gray);padding:24px;border-left:4px solid var(--gold);">
           <p style="font-size:14px;font-weight:600;color:var(--navy);font-family:'Lato',sans-serif;margin-bottom:8px;">Contact Us Directly</p>
           <p style="font-size:14px;color:var(--text-mid);">Send your resume and cover letter to:<br><a href="/cdn-cgi/l/email-protection#2370424f46506355464250504a500d404c4e" style="color:var(--navy);font-weight:600;"><span class="__cf_email__" data-cfemail="0754666b62744771626674746e742964686a">[email&#160;protected]</span></a></p>
@@ -159,4 +193,31 @@ function submitApp(e) { e.preventDefault(); document.getElementById('app-msg').s
     <a href="#" class="footer-login">Client Log In</a>
   </div>
 </footer>
-<sc
+<script>
+(function() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+  dropdownParents.forEach(function(li) {
+    var trigger = li.querySelector('a, span');
+    trigger.addEventListener('click', function(e) {
+      if (window.getComputedStyle(hamburger).display === 'none') return;
+      if (li.classList.contains('dropdown-open')) {
+        li.classList.remove('dropdown-open'); e.preventDefault();
+      } else {
+        dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+        li.classList.add('dropdown-open'); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      navLinks.classList.remove('open');
+      dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

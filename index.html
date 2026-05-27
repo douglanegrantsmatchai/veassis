@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VeAssis - Your United States based Virtual Administrative Assistant and Business Partner.">
-  <title>VeAssis - Your United States based Virtual Administrative Assistant and Business Partner.</title>
+  <meta name="description" content="VeAssis LLC is an awarded AI consulting firm serving government agencies, municipalities, school districts, and nonprofits under HGACBuy Contract AI05-26. No competitive bid required for eligible member agencies. DBE, HUB, WBE, MBE, WOSB, and ACDBE certified.">
+  <title>AI Consulting Services for Government | VeAssis LLC</title>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,19 +87,153 @@
     .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
     .footer-login:hover { color: var(--white); }
-    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
     @media (max-width: 900px) { .pricing-grid { grid-template-columns: repeat(2,1fr); } .features-inner { grid-template-columns: 1fr; max-width: 340px; } }
     @media (max-width: 768px) {
+      /* ── NAV ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
-      .hero-content h1 { font-size: 24px; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      /* ── HERO ── */
+      .hero-content { padding: 48px 20px; }
+      .hero-content h1 { font-size: 26px; }
+      .hero-content p { font-size: 16px; }
+      .btn-primary, .btn-secondary { padding: 14px 24px; font-size: 13px; width: 100%; text-align: center; box-sizing: border-box; }
+      .hero-btns { flex-direction: column; gap: 12px; }
+      /* ── CERT SECTION ── */
+      .cert-section { padding: 20px 16px; }
+      .cert-inner { gap: 16px; }
+      .cert-inner img { height: 60px; }
+      /* ── FEATURES ── */
+      .features-section { padding: 40px 16px; }
+      /* ── SERVICES ── */
+      .services-section { padding: 48px 16px; }
       .pricing-grid { grid-template-columns: 1fr; }
+      /* ── FOOTER ── */
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
+    /* ── INLINE GRID OVERRIDES (services section uses inline style) ── */
+    @media (max-width: 768px) {
+      .services-section [style*="grid-template-columns:repeat(4"] { display: grid !important; grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 22px; }
+      html { font-size: 100%; }
+    }
+    /* ── SERVICE PRODUCT CARDS ── */
+    .service-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 32px; }
+    .service-card { background: var(--navy); color: var(--white); padding: 32px 28px; border-top: 4px solid var(--gold); }
+    .service-card h4 { font-family: 'Lato', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--white); }
+    .service-card p { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.75; margin-bottom: 10px; }
+    .product-badge { font-size: 11px; font-weight: 700; color: #4db8a8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-family: 'Lato', sans-serif; }
+    .product-price { font-size: 12px !important; color: var(--gold) !important; font-weight: 600; font-family: 'Lato', sans-serif; margin-top: 12px !important; }
+    .fast-start-teaser { background: var(--light-gray); border-left: 4px solid #4db8a8; padding: 28px 32px; margin-bottom: 32px; }
+    .fast-start-teaser h3 { font-family: 'Lato', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .fast-start-teaser p { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin-bottom: 14px; }
+    .fast-start-teaser a { color: var(--navy); font-weight: 700; font-size: 13px; text-decoration: underline; font-family: 'Lato', sans-serif; }
+    .section-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    @media (max-width: 768px) { .service-cards-grid { grid-template-columns: 1fr; } .section-cta { flex-direction: column; } }
   </style>
+<style>
+  html {
+    font-size: 112.5%; /* scales all rem-based fonts up ~12.5% */
+  }
+  body {
+    font-size: 1rem;
+  }
+  /* ── MOBILE: override inline-styled grids ── */
+  @media (max-width: 768px) {
+    /* 4-col AI services grid → 1-col */
+    [style*="grid-template-columns:repeat(4,1fr)"],
+    [style*="grid-template-columns: repeat(4, 1fr)"] {
+      display: block !important;
+    }
+    [style*="grid-template-columns:repeat(4,1fr)"] > div,
+    [style*="grid-template-columns: repeat(4, 1fr)"] > div {
+      margin-bottom: 16px;
+    }
+    /* 2-col and 3-col grids → 1-col */
+    [style*="grid-template-columns:repeat(3,1fr)"],
+    [style*="grid-template-columns: repeat(3, 1fr)"],
+    [style*="grid-template-columns:repeat(2,1fr)"],
+    [style*="grid-template-columns: repeat(2, 1fr)"] {
+      display: block !important;
+    }
+    [style*="grid-template-columns:repeat(3,1fr)"] > div,
+    [style*="grid-template-columns: repeat(3, 1fr)"] > div,
+    [style*="grid-template-columns:repeat(2,1fr)"] > div,
+    [style*="grid-template-columns: repeat(2, 1fr)"] > div {
+      margin-bottom: 16px;
+    }
+    /* Reduce large section paddings */
+    [style*="padding:72px 32px"],
+    [style*="padding: 72px 32px"] { padding: 40px 16px !important; }
+    [style*="padding:32px 24px"],
+    [style*="padding: 32px 24px"] { padding: 20px 16px !important; }
+  }
+  .intake-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(22,36,67,0.35);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .intake-float:hover {
+    background: var(--navy-mid);
+    box-shadow: 0 6px 28px rgba(22,36,67,0.45);
+  }
+  .intake-float-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: intake-pulse 2s infinite;
+  }
+  @keyframes intake-pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:0.6; transform:scale(1.3); }
+  }
+  @media (max-width: 480px) {
+    .intake-float { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 11px; }
+  }
+</style>
 </head>
 <body>
 
@@ -124,13 +258,11 @@
       </li>
       <li class="has-dropdown"><a href="services.html">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
-          <a href="#">Get DBE Sub List</a>
-          <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
-          <a href="#">DBE Pre-Award Service</a>
-          <a href="#">DEI &amp; Supplier Diversity Services</a>
+          <a href="services.html">AI Consulting Services</a>
+          <a href="services.html#admin-services">Administrative &amp; Project Management</a>
         </div>
       </li>
+      <li><a href="gov-contracts.html" class="active">Gov Contracts</a></li>
       <li><a href="crowd-investing.html">Crowd Investing</a></li>
       <li class="has-dropdown"><a href="contact.html">Contact</a>
         <div class="dropdown-menu">
@@ -140,7 +272,7 @@
       </li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Schedule a Consultation</a>
   </div>
 </header>
 
@@ -152,75 +284,97 @@
     <img src="img/cert4.png" alt="HUB Certified">
     <img src="img/cert5.png" alt="DBE Certified">
     <img src="img/cert6.jpg" alt="AC DBE Certified">
+    <!-- HGACBuy awarded supplier badge — full-color Primary logo; cert section has white background -->
+    <a
+      href="gov-contracts.html"
+      aria-label="HGACBuy Contract AI05-26 — AI Consulting Services"
+      style="display:inline-flex; align-items:center; padding:8px; position:relative;"
+    >
+      <img
+        src="img/hgacbuy/HGACBuy-Logo-Primary.png"
+        alt="HGACBuy Cooperative Purchasing Program — Contract AI05-26"
+        style="width:160px; height:auto; display:block;"
+      >
+      <sup style="font-family:'Lato',sans-serif; font-size:10px; font-weight:700; color:#162443; margin-left:2px; vertical-align:super; line-height:1;">*</sup>
+    </a>
   </div>
+  <p style="text-align:center; font-size:10px; color:#999; font-family:'Lato',sans-serif; margin-top:8px; padding: 0 16px;">
+    * VeAssis LLC is an awarded supplier under <a href="gov-contracts.html" style="color:#999; text-decoration:underline;">HGACBuy Contract AI05-26</a> for AI Consulting Services. Available through HGACBuy, a nationwide cooperative purchasing program.
+  </p>
 </section>
 
 <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 
 <section class="features-section">
-  <div class="features-inner">
-    <div class="feature-card">
-      <!-- Calendar + Clock icon -->
-      <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Calendar body -->
-        <rect x="8" y="18" width="56" height="50" rx="4" stroke="white" stroke-width="4" fill="none"/>
-        <!-- Calendar top bar -->
-        <rect x="8" y="18" width="56" height="14" rx="4" fill="white" opacity="0.15"/>
-        <!-- Calendar header line -->
-        <line x1="8" y1="32" x2="64" y2="32" stroke="white" stroke-width="3"/>
-        <!-- Binding pegs -->
-        <line x1="24" y1="12" x2="24" y2="24" stroke="white" stroke-width="4" stroke-linecap="round"/>
-        <line x1="48" y1="12" x2="48" y2="24" stroke="white" stroke-width="4" stroke-linecap="round"/>
-        <!-- Grid squares -->
-        <rect x="16" y="38" width="8" height="7" rx="1" fill="white"/>
-        <rect x="29" y="38" width="8" height="7" rx="1" fill="white"/>
-        <rect x="42" y="38" width="8" height="7" rx="1" fill="white"/>
-        <rect x="16" y="51" width="8" height="7" rx="1" fill="white"/>
-        <rect x="29" y="51" width="8" height="7" rx="1" fill="white"/>
-        <!-- Clock circle (bottom right overlay) -->
-        <circle cx="68" cy="66" r="16" fill="#162443" stroke="white" stroke-width="3"/>
-        <!-- Clock hands -->
-        <line x1="68" y1="66" x2="68" y2="57" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="68" y1="66" x2="75" y2="66" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Clock center dot -->
-        <circle cx="68" cy="66" r="2" fill="white"/>
-      </svg>
-      <h3>Reclaim your time with expert administrative support.</h3>
-    </div>
-    <div class="feature-card">
-      <!-- Person / profile icon -->
-      <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Head -->
-        <circle cx="45" cy="28" r="16" stroke="#8AADD4" stroke-width="3.5" fill="none"/>
-        <!-- Hair bun -->
-        <circle cx="45" cy="14" r="6" fill="#8AADD4"/>
-        <!-- Shoulders / body -->
-        <path d="M14 78 C14 60 26 52 45 52 C64 52 76 60 76 78" stroke="#8AADD4" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <!-- Body outline hint -->
-        <path d="M32 52 C32 60 38 66 45 66 C52 66 58 60 58 52" stroke="#8AADD4" stroke-width="3" stroke-linecap="round" fill="none"/>
-      </svg>
-      <h3>Partner with experienced and tech-savvy assistants.</h3>
-    </div>
-    <div class="feature-card">
-      <!-- Growth chart + dollar icon -->
-      <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Dollar sign -->
-        <text x="8" y="38" font-size="26" fill="white" font-family="Arial" font-weight="700">$</text>
-        <!-- Arrow -->
-        <line x1="30" y1="52" x2="72" y2="16" stroke="white" stroke-width="4" stroke-linecap="round"/>
-        <polyline points="55,14 72,14 72,31" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <!-- Bar chart bars -->
-        <rect x="14" y="62" width="12" height="18" rx="2" fill="white"/>
-        <rect x="32" y="52" width="12" height="28" rx="2" fill="white"/>
-        <rect x="50" y="44" width="12" height="36" rx="2" fill="white"/>
-        <rect x="68" y="34" width="12" height="46" rx="2" fill="white"/>
-        <!-- Base line -->
-        <line x1="8" y1="82" x2="82" y2="82" stroke="white" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <h3>Focus on growth while we handle the details.</h3>
-    </div>
-  </div>
-</section>
+   <div class="features-inner">
+     <div class="feature-card">
+       <!-- Calendar + Clock icon -->
+       <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <!-- Calendar body -->
+         <rect x="8" y="18" width="56" height="50" rx="4" stroke="white" stroke-width="4" fill="none"/>
+         <!-- Calendar top bar -->
+         <rect x="8" y="18" width="56" height="14" rx="4" fill="white" opacity="0.15"/>
+         <!-- Calendar header line -->
+         <line x1="8" y1="32" x2="64" y2="32" stroke="white" stroke-width="3"/>
+         <!-- Binding pegs -->
+         <line x1="24" y1="12" x2="24" y2="24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+         <line x1="48" y1="12" x2="48" y2="24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+         <!-- Grid squares -->
+         <rect x="16" y="38" width="8" height="7" rx="1" fill="white"/>
+         <rect x="29" y="38" width="8" height="7" rx="1" fill="white"/>
+         <rect x="42" y="38" width="8" height="7" rx="1" fill="white"/>
+         <rect x="16" y="51" width="8" height="7" rx="1" fill="white"/>
+         <rect x="29" y="51" width="8" height="7" rx="1" fill="white"/>
+         <!-- Clock circle (bottom right overlay) -->
+         <circle cx="68" cy="66" r="16" fill="#162443" stroke="white" stroke-width="3"/>
+         <!-- Clock hands -->
+         <line x1="68" y1="66" x2="68" y2="57" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+         <line x1="68" y1="66" x2="75" y2="66" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+         <!-- Clock center dot -->
+         <circle cx="68" cy="66" r="2" fill="white"/>
+       </svg>
+      
+       <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;letter-spacing:0.02em;">AI Readiness Assessment</h3>
+       <p style="font-size:13px;color:rgba(255,255,255,0.82);line-height:1.75;max-width:280px;margin:0 auto;">Know where your agency stands before investing in AI. The AI ReadyScore&trade; methodology scores your organization across data, governance, talent, and technology &ndash; and delivers a clear roadmap your leadership can act on.</p>
+     </div>
+     <div class="feature-card">
+       <!-- Person / profile icon -->
+       <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <!-- Head -->
+         <circle cx="45" cy="28" r="16" stroke="#8AADD4" stroke-width="3.5" fill="none"/>
+         <!-- Hair bun -->
+         <circle cx="45" cy="14" r="6" fill="#8AADD4"/>
+         <!-- Shoulders / body -->
+         <path d="M14 78 C14 60 26 52 45 52 C64 52 76 60 76 78" stroke="#8AADD4" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+         <!-- Body outline hint -->
+         <path d="M32 52 C32 60 38 66 45 66 C52 66 58 60 58 52" stroke="#8AADD4" stroke-width="3" stroke-linecap="round" fill="none"/>
+       </svg>
+       <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;letter-spacing:0.02em;">AI Governance &amp; Risk Management</h3>
+       <p style="font-size:13px;color:rgba(255,255,255,0.82);line-height:1.75;max-width:280px;margin:0 auto;">Government agencies face growing pressure to document AI governance. VeAssis builds your AI TrustFrame&trade; posture &ndash; policies, risk registers, and oversight protocols that meet federal standards and protect your agency.</p>
+
+
+     </div>
+     <div class="feature-card">
+       <!-- Growth chart + dollar icon -->
+       <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <!-- Dollar sign -->
+         <text x="8" y="38" font-size="26" fill="white" font-family="Arial" font-weight="700">$</text>
+         <!-- Arrow -->
+         <line x1="30" y1="52" x2="72" y2="16" stroke="white" stroke-width="4" stroke-linecap="round"/>
+         <polyline points="55,14 72,14 72,31" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+         <!-- Bar chart bars -->
+         <rect x="14" y="62" width="12" height="18" rx="2" fill="white"/>
+         <rect x="32" y="52" width="12" height="28" rx="2" fill="white"/>
+         <rect x="50" y="44" width="12" height="36" rx="2" fill="white"/>
+         <rect x="68" y="34" width="12" height="46" rx="2" fill="white"/>
+         <!-- Base line -->
+         <line x1="8" y1="82" x2="82" y2="82" stroke="white" stroke-width="3" stroke-linecap="round"/>
+       </svg>
+       <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px;letter-spacing:0.02em;">Dashboard Modernization &amp; Reporting</h3>
+       <p style="font-size:13px;color:rgba(255,255,255,0.82);line-height:1.75;max-width:280px;margin:0 auto;">Turn program data into decisions. VeAssis modernizes Power BI, Tableau, and SSRS environments with automated refresh cycles and dashboards your leadership team will actually use &ndash; not just open once a quarter.</p>
+     </div>
+   </div>
+ </section>
 
 <section class="hero">
   <video class="hero-video" autoplay muted loop playsinline preload="auto">
@@ -229,11 +383,45 @@
   <img class="hero-bg" src="img/hero-bg.jpg" alt="" aria-hidden="true">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1>Empowering Your Business with Smarter Administrative &amp; Consulting Solutions</h1>
-    <p>"At VeAssis LLC, we combine 25+ years of expertise with cutting-edge technology to deliver tailored business solutions for modern organizations. Specializing in administrative support, strategic consulting, and agile staffing, we help you streamline operations, manage projects, and enhance client relations, all with scalable, precision-driven support. Partner with us to transform efficiency into excellence."</p>
+    <h1>AI Consulting Services for Government Agencies and Public Institutions</h1>
+    <p>VeAssis LLC is an awarded AI consulting firm serving government agencies, universities, municipalities, and non-profits through HGACBuy Contract AI05-26. Led by Fortune 500 executives with 35+ years of AI and engineering experience, we architect and deliver production-grade AI solutions (from system design and data modeling to governance, compliance, and training).</p>
     <div class="hero-btns">
-      <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-primary">Request a Consultation</a>
-      <a href="capabilities.html" class="btn-secondary">View Capability Statement</a>
+      <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-primary">Schedule a Consultation</a>
+      <a href="capabilities.html" class="btn-secondary">View Our Capabilities</a>
+    </div>
+    <!-- HGACBuy hero badge — dark overlay background; White logo is correct variant for dark backgrounds -->
+    <div style="
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 18px;
+    ">
+      <a
+        href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display:inline-block; line-height:0;"
+      >
+        <img
+          src="img/hgacbuy/HGACBUY-Logo-White.png"
+          alt="HGACBuy Cooperative Purchasing Program"
+          style="width:140px; height:auto; display:block;"
+        >
+      </a>
+      <span style="
+        font-family:'Lato',sans-serif;
+        font-size:11px;
+        font-weight:600;
+        color:rgba(255,255,255,0.85);
+        letter-spacing:0.06em;
+        text-transform:uppercase;
+        white-space:nowrap;
+      ">
+        Contract AI05-26 &nbsp;|&nbsp; Available to Eligible Member Agencies Nationwide
+      </span>
     </div>
   </div>
 </section>
@@ -241,48 +429,59 @@
 <section class="services-section">
   <div class="services-inner">
     <div class="services-header">
-      <h2>Looking for Reliable Administrative Support?</h2>
-      <p>Entrepreneur support — We provide virtual admin services to businesses and entrepreneurs and their administrative functions.</p>
+      <h2>AI Consulting Services: Available Through HGACBuy Contract AI05-26</h2>
+      <p>VeAssis delivers AI consulting through four structured products and seven Fast-Start packages &mdash; all available to HGACBuy member agencies under Contract AI05-26. No competitive bid required. Issue a Purchase Order directly.</p>
     </div>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <h3>Enterprise: Executive Package 8hrs</h3>
-        <div class="price">$599</div><div class="price-period">Every month</div>
-        <div class="price-note">+$200 on-boarding and setup fee</div>
-        <div class="price-desc">8hrs of comprehensive and tailored administrative solutions designed to elevate executive productivity and streamline complex business operations</div>
-        <div class="price-validity">Valid for 3 months</div>
-        <ul class="pricing-features"><li>Email Management</li><li>Calendar Management</li><li>Meeting Coordination</li><li>Virtual Receptionist</li></ul>
-        <a href="plan-enterprise.html" class="btn-select">Select</a>
+
+    <h3 style="font-family:'Lato',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:20px;text-align:center;">Our Four AI Consulting Products</h3>
+
+    <div class="service-cards-grid">
+
+      <div class="service-card">
+        <div class="product-badge">Product 1</div>
+        <h4>AI Readiness Assessment</h4>
+        <p>Know exactly where your agency stands before investing in AI. VeAssis scores your organization across five dimensions using the AI ReadyScore&trade; methodology and delivers a prioritized roadmap. The most common entry point for government agencies and nonprofits.</p>
+        <p class="product-price"><a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="color:inherit;text-decoration:underline;">Request a Quote &rarr;</a></p>
       </div>
-      <div class="pricing-card">
-        <h3>Startup: Innovation Package 16hrs</h3>
-        <div class="price">$1,279</div><div class="price-period">Every month</div>
-        <div class="price-note">+$250 Initial on-boarding and setup fee</div>
-        <div class="price-desc">16hrs of dynamic support designed to drive innovation, manage projects, and enhance the efficiency of your growing business.</div>
-        <div class="price-validity">Valid for 3 months</div>
-        <ul class="pricing-features"><li>Calendar Management</li><li>Email Management</li><li>Data Entry Services</li><li>Virtual Receptionist</li><li>Contact Management</li></ul>
-        <a href="plan-startup.html" class="btn-select">Select</a>
+
+      <div class="service-card">
+        <div class="product-badge">Product 2</div>
+        <h4>AI Governance &amp; Risk Management Program</h4>
+        <p>Build a defensible AI governance posture using the AI TrustFrame&trade; methodology. Three tiers: a one-time gap assessment, a full framework implementation, and an ongoing monthly governance retainer for sustained compliance.</p>
+        <p class="product-price"><a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="color:inherit;text-decoration:underline;">Request a Quote &rarr;</a></p>
       </div>
-      <div class="pricing-card">
-        <h3>Small Business: Essentials Package 24hrs</h3>
-        <div class="price">$2,399</div><div class="price-period">Every month</div>
-        <div class="price-note">+$250 on-boarding and setup fee</div>
-        <div class="price-desc">24hrs of essential support for managing day-to-day operations, ensuring your business runs smoothly and efficiently.</div>
-        <div class="price-validity">Valid for 3 months</div>
-        <ul class="pricing-features"><li>Email Management</li><li>Contact Management</li><li>Customer Service Support</li><li>Meeting Coordination</li><li>QuickBooks Management</li></ul>
-        <a href="plan-small-business.html" class="btn-select">Select</a>
+
+      <div class="service-card">
+        <div class="product-badge">Product 3</div>
+        <h4>AI Strategy Workshop Series</h4>
+        <p>Build AI fluency from leadership to frontline staff using the AI WireMap&trade; methodology. Four standalone modules &mdash; from AI Foundations for Leaders to Use Case Prioritization &mdash; delivered virtually or on-site. Individual sessions or full series.</p>
+        <p class="product-price"><a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="color:inherit;text-decoration:underline;">Request a Quote &rarr;</a></p>
       </div>
-      <div class="pricing-card">
-        <h3>Technical Consulting and Engineering</h3>
-        <div class="price">$7,499</div><div class="price-period">Every month</div>
-        <div class="price-note">&nbsp;</div>
-        <div class="price-desc">20 hours of specialized technical consulting, strategy, and innovation.</div>
-        <div class="price-validity">Valid for 3 months</div>
-        <ul class="pricing-features"><li>Call for Pricing details</li></ul>
-        <a href="plan-technical.html" class="btn-select">Select</a>
+
+      <div class="service-card">
+        <div class="product-badge">Product 4</div>
+        <h4>AI Implementation Roadmap &amp; Program Management</h4>
+        <p>Move from strategy to execution. VeAssis builds a structured 90-day or 12-month implementation plan and serves as your strategic program manager throughout delivery. Includes milestone tracking, risk management, and stakeholder reporting.</p>
+        <p class="product-price"><a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="color:inherit;text-decoration:underline;">Request a Quote &rarr;</a></p>
       </div>
+
     </div>
-    <div class="services-cta"><a href="#" class="btn-outline-navy">View À la Carte Services</a></div>
+
+    <div class="fast-start-teaser">
+      <h3>Plus Seven Fast-Start Packages</h3>
+      <p>Ready-to-buy fixed-scope packages including Dashboard Modernization Sprint, Data Quality and Pipeline Stabilization, and Managed AI Services &mdash; all invoiced under HGACBuy AI05-26 with pre-negotiated pricing and no separate bid required.</p>
+      <a href="services.html#fast-start-packages">View all Fast-Start Packages &rarr;</a>
+    </div>
+
+    <div style="background:var(--light-gray);border-left:4px solid var(--gold);padding:28px 32px;margin-bottom:32px;">
+      <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:12px;">Built on Proven AI Systems</h3>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;">VeAssis brings production AI experience to every engagement. Our proprietary platforms (GrantsMatch.ai (AI-powered federal grant discovery), ScopeBase.ai (CrewAI multi-agent orchestration), and BuzzStrike.co (AI-powered social engagement)) demonstrate our ability to design, build, and operate AI systems at scale. We are an NVIDIA Inception Program member with access to LLMs, GPU infrastructure, and enterprise AI inference tools. VeAssis is also a member of the Microsoft AI Cloud Partner Program (MPN ID: 7096766), with access to Microsoft Azure, Microsoft 365, Dynamics 365, and Power Platform. VeAssis is enrolled in the AWS Partner Network (APN) Services Path, with expertise in AWS cloud architecture, data engineering, and AI/ML workloads.</p>
+    </div>
+
+    <div class="section-cta">
+      <a href="gov-contracts.html" class="btn-outline-navy">How to Engage Through HGACBuy</a>
+      <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-primary">Schedule a Consultation</a>
+    </div>
   </div>
 </section>
 
@@ -294,7 +493,7 @@
       <li><a href="professional-certifications.html">Professional Certifications</a></li>
       <li><a href="#">About Us</a></li><li><a href="#">Privacy Policy</a></li>
       <li><a href="#">Company Presentation</a></li><li><a href="#">Services</a></li>
-      <li><a href="#">Book Individual Services</a></li><li><a href="#">Crowd Investing</a></li>
+      <li><a href="#">Crowd Investing</a></li>
       <li><a href="#">Contact</a></li><li><a href="#">QR-Code</a></li>
       <li><a href="#">Careers</a></li><li><a href="#">Blog</a></li>
     </ul>
@@ -304,16 +503,55 @@
       <a href="https://www.veassis.com/blog" target="_blank"><img src="img/icon-blog.png" alt="Blog"></a>
     </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2023 VeAssis, LLC</p>
+  <div class="footer-bottom" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+    <p>© 2026 VeAssis, LLC. All rights reserved. &nbsp;|&nbsp; Microsoft AI Cloud Partner Program Member &nbsp;|&nbsp; MPN ID: 7096766</p>
+    <p style="font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 900px;">HGACBuy is a cooperative purchasing program administered by the Houston-Galveston Area Council. Use of the HGACBuy logo and contract reference on this site is solely for identification of VeAssis LLC's awarded contract (AI05-26) and does not imply endorsement by HGACBuy or H-GAC beyond the scope of that awarded contract.</p>
     <a href="#" class="footer-login">Client Log In</a>
   </div>
 </footer>
 
 <script>
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navLinks  = document.getElementById('navLinks');
+
+    // Hamburger toggle
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+
+    // Tap-to-open dropdowns on mobile
+    var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+    dropdownParents.forEach(function(li) {
+      var trigger = li.querySelector('a, span');
+      trigger.addEventListener('click', function(e) {
+        // Only intercept on mobile (hamburger visible)
+        if (window.getComputedStyle(hamburger).display === 'none') return;
+        // If the trigger IS the parent link (not a span), only intercept if dropdown not open
+        if (li.classList.contains('dropdown-open')) {
+          li.classList.remove('dropdown-open');
+          e.preventDefault();
+        } else {
+          // Close any other open dropdowns
+          dropdownParents.forEach(function(other) { other.classList.remove('dropdown-open'); });
+          li.classList.add('dropdown-open');
+          e.preventDefault();
+        }
+      });
+    });
+
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        navLinks.classList.remove('open');
+        dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+      }
+    });
+  })();
 </script>
+<a href="services.html#intake-chat" class="intake-float">
+  <span class="intake-float-dot"></span>
+  Start Free Assessment
+</a>
 </body>
 </html>

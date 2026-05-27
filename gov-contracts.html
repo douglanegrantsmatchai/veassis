@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VeAssis LLC is an awarded supplier under HGACBuy Contract AI05-26 for AI Consulting Services. Available to eligible HGACBuy member agencies nationwide through cooperative purchasing.">
+  <title>Government Contracts | VeAssis LLC</title>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #162443;
+      --navy-dark: #0d1a33;
+      --navy-mid: #1e3059;
+      --gold: #c9a84c;
+      --white: #ffffff;
+      --light-gray: #f5f5f5;
+      --text-dark: #2c2c2c;
+      --text-mid: #555;
+    }
+    html { scroll-behavior: smooth; font-size: 112.5%; }
+    body { font-family: 'Open Sans', Arial, sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; font-size: 1rem; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .navbar-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 110px; gap: 16px; }
+    .logo-wrap { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .logo-wrap img { height: 82px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; list-style: none; flex: 1; justify-content: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a, .nav-links > li > span { display: block; padding: 24px 14px; color: var(--white); text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .nav-links > li > a:hover, .nav-links > li > span:hover, .nav-links > li > a.active { color: var(--gold); }
+    .nav-links > li > span::after, .nav-links > li.has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+    .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-dark); min-width: 240px; z-index: 200; border-top: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .dropdown-menu a { display: block; padding: 12px 20px; color: var(--white); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .dropdown-menu a:hover { background: var(--navy-mid); color: var(--gold); }
+    .nav-links > li:hover .dropdown-menu { display: block; }
+    .btn-consult { flex-shrink: 0; background: transparent; color: var(--white); border: 2px solid var(--white); padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; font-family: 'Lato', sans-serif; }
+    .btn-consult:hover { background: var(--white); color: var(--navy); }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { background: var(--navy); color: var(--white); padding: 64px 32px; text-align: center; }
+    .page-hero h1 { font-size: 36px; font-weight: 700; letter-spacing: 0.04em; font-family: 'Lato', sans-serif; margin-bottom: 12px; }
+    .page-hero p { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 640px; margin: 0 auto; }
+    .gold-divider { width: 60px; height: 3px; background: var(--gold); margin: 16px auto 0; }
+
+    /* ── CONTRACTING VEHICLES SECTION ── */
+    .vehicles-section { background: var(--light-gray); padding: 72px 32px; }
+    .vehicles-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section-heading { font-family: 'Lato', sans-serif; font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .section-sub { font-size: 14px; color: var(--text-mid); max-width: 680px; margin-bottom: 48px; line-height: 1.7; }
+    .vehicles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .vehicle-card { background: var(--white); border: 1px solid #ddd; padding: 36px 28px 32px; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; border-top: 3px solid transparent; }
+    .vehicle-card.active { border-top-color: var(--gold); }
+    .vehicle-card.future { border-top-color: #ddd; opacity: 0.6; }
+    .vehicle-card:hover { box-shadow: 0 8px 32px rgba(22,36,67,0.12); transform: translateY(-2px); }
+    .vehicle-tag { font-family: 'Lato', sans-serif; font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.02em; }
+    .vehicle-tag.future-tag { color: #aaa; }
+    .vehicle-divider { width: 40px; height: 2px; background: var(--gold); margin-bottom: 18px; }
+    .vehicle-divider.future-div { background: #ddd; }
+    .vehicle-contract { font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .vehicle-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; flex: 1; margin-bottom: 24px; }
+    .vehicle-badge { display: inline-block; background: var(--navy); color: var(--white); font-family: 'Lato', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; margin-bottom: 20px; }
+    .vehicle-badge.future-badge { background: #ccc; color: var(--white); }
+    .btn-vehicle { display: inline-block; background: var(--navy); color: var(--white); font-family: 'Lato', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; transition: background 0.2s; align-self: flex-start; }
+    .btn-vehicle:hover { background: var(--navy-mid); }
+    .btn-vehicle.future-btn { background: #ccc; pointer-events: none; }
+
+    /* ── HOW TO BUY SECTION ── */
+    .how-section { background: var(--navy); padding: 72px 32px; }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .how-header { margin-bottom: 48px; }
+    .how-header .section-label { color: var(--gold); }
+    .how-header .section-heading { color: var(--white); }
+    .how-header .section-sub { color: rgba(255,255,255,0.7); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 48px; }
+    .step-card { position: relative; padding: 36px 28px 32px; border: 1px solid rgba(255,255,255,0.12); }
+    .step-number { font-family: 'Lato', sans-serif; font-size: 48px; font-weight: 900; color: rgba(201,168,76,0.25); line-height: 1; margin-bottom: 16px; }
+    .step-title { font-family: 'Lato', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .step-desc { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.75; }
+    .how-callout { background: rgba(201,168,76,0.1); border-left: 4px solid var(--gold); padding: 24px 28px; }
+    .how-callout p { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.75; }
+    .how-callout strong { color: var(--gold); font-weight: 700; }
+
+    /* ── SERVICES SECTION ── */
+    .services-section { background: var(--white); padding: 72px 32px; }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+    .svc-card { background: var(--white); border: 1px solid #e5e5e5; padding: 28px 24px; transition: box-shadow 0.2s, transform 0.2s; border-top: 3px solid transparent; }
+    .svc-card:hover { box-shadow: 0 8px 32px rgba(22,36,67,0.12); transform: translateY(-2px); border-top-color: var(--gold); }
+    .svc-num { font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 8px; }
+    .svc-title { font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; line-height: 1.4; }
+    .svc-desc { font-size: 12px; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── CERTIFICATIONS CALLOUT ── */
+    .cert-callout { background: var(--light-gray); padding: 56px 32px; }
+    .cert-callout-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+    .cert-text { max-width: 520px; }
+    .cert-text .section-label { color: var(--gold); }
+    .cert-text .section-heading { font-size: 24px; }
+    .cert-text .section-sub { margin-bottom: 24px; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-badge { background: var(--navy); color: var(--white); font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; padding: 8px 16px; }
+
+    /* ── CTA SECTION ── */
+    .cta-section { background: var(--navy-dark); padding: 64px 32px; text-align: center; }
+    .cta-section h2 { font-family: 'Lato', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.72); max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold { background: var(--gold); color: var(--white); font-family: 'Lato', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 15px 36px; text-decoration: none; transition: background 0.2s; display: inline-block; }
+    .btn-gold:hover { background: #b8962e; }
+    .btn-outline-white { color: var(--white); border: 2px solid rgba(255,255,255,0.5); font-family: 'Lato', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 13px 36px; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--navy-dark); color: var(--white); padding: 48px 32px 24px; }
+    .footer-top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; }
+    .footer-nav li { position: relative; }
+    .footer-nav li:not(:last-child)::after { content: '|'; padding: 0 8px; color: rgba(255,255,255,0.3); }
+    .footer-nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; font-family: 'Lato', sans-serif; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-social { display: flex; gap: 12px; align-items: center; }
+    .footer-social a img { width: 28px; height: 28px; object-fit: contain; opacity: 0.85; transition: opacity 0.2s; }
+    .footer-social a:hover img { opacity: 1; }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
+    .footer-login:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
+    @media (max-width: 900px) {
+      .vehicles-grid { grid-template-columns: 1fr; max-width: 520px; }
+      .steps-grid { grid-template-columns: 1fr; max-width: 520px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-callout-inner { flex-direction: column; }
+    }
+    @media (max-width: 768px) {
+      /* ── NAV ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      /* ── PAGE ── */
+      .page-hero { padding: 40px 16px; }
+      .page-hero h1 { font-size: 24px; }
+      .vehicles-section { padding: 48px 16px; }
+      .how-section { padding: 48px 16px; }
+      .services-section { padding: 48px 16px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .cert-callout { padding: 40px 16px; }
+      .cta-section { padding: 48px 16px; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      /* ── FOOTER ── */
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      html { font-size: 100%; }
+    }
+  .intake-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(22,36,67,0.35);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .intake-float:hover {
+    background: var(--navy-mid);
+    box-shadow: 0 6px 28px rgba(22,36,67,0.45);
+  }
+  .intake-float-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: intake-pulse 2s infinite;
+  }
+  @keyframes intake-pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:0.6; transform:scale(1.3); }
+  }
+  @media (max-width: 480px) {
+    .intake-float { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 11px; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- NAVBAR                                                        -->
+<!-- ============================================================ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo-wrap"><img src="img/logo.png" alt="VeAssis Logo"></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li class="has-dropdown"><span>Certifications</span>
+        <div class="dropdown-menu">
+          <a href="diversity-certifications.html">Diversity Certifications</a>
+          <a href="professional-certifications.html">Professional Certifications</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="about-us.html">About Us</a>
+        <div class="dropdown-menu">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="company-presentation.html">Company Presentation</a>
+        </div>
+      </li>
+      <li class="has-dropdown"><a href="services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="services.html">AI Consulting Services</a>
+          <a href="services.html#admin-services">Administrative &amp; Project Management</a>
+        </div>
+      </li>
+      <li><a href="gov-contracts.html" class="active">Gov Contracts</a></li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li class="has-dropdown"><a href="contact.html">Contact</a>
+        <div class="dropdown-menu">
+          <a href="careers.html">Careers</a>
+          <a href="#">QR Code</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Schedule a Consultation</a>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- HGACBuy Co-Brand Banner                                       -->
+<!-- ============================================================ -->
+<!-- White background banner — use Primary (full-color) logo per HGACBuy guidelines on light backgrounds -->
+<div style="
+  background: #ffffff;
+  border-bottom: 3px solid #c9a84c;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+">
+  <a
+    href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="HGACBuy Contract AI05-26 — AI Consulting Services"
+    style="display: inline-block; padding: 12px 16px; line-height: 0;"
+  >
+    <img
+      src="img/hgacbuy/HGACBuy-Logo-Primary.png"
+      alt="HGACBuy Cooperative Purchasing Program"
+      style="width: 180px; height: auto; display: block;"
+    >
+  </a>
+  <div style="text-align: left; max-width: 600px;">
+    <p style="
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #162443;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    ">
+      VeAssis LLC &nbsp;|&nbsp; Contract AI05-26 &nbsp;|&nbsp; AI Consulting Services
+    </p>
+    <p style="
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    ">
+      Available through HGACBuy, a nationwide cooperative purchasing program.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE HERO                                                     -->
+<!-- ============================================================ -->
+<section class="page-hero">
+  <h1>Government Contracting Vehicles</h1>
+  <p>VeAssis LLC is an awarded supplier under HGACBuy Contract AI05-26 for AI Consulting Services. HGACBuy member agencies can issue a Purchase Order directly -- no competitive bid required. The competitive process was completed by H-GAC.</p>
+  <div class="gold-divider"></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONTRACTING VEHICLES                                          -->
+<!-- ============================================================ -->
+<section class="vehicles-section">
+  <div class="vehicles-inner">
+    <p class="section-label">Active &amp; Upcoming Contracts</p>
+    <h2 class="section-heading">Contracting Vehicles</h2>
+    <p class="section-sub">Government agencies, municipalities, school districts, universities, transit authorities, and airports can procure VeAssis AI consulting services through the vehicles below. Cooperative contracts eliminate the time and cost of a standalone procurement — simply reference the contract and issue a purchase order.</p>
+
+    <div class="vehicles-grid">
+
+      <!-- HGACBuy — ACTIVE -->
+      <div class="vehicle-card active">
+        <!-- HGACBuy logo — Primary (full-color) variant; card background is white -->
+          <a
+            href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="HGACBuy Contract AI05-26 — AI Consulting Services"
+            style="display: block; margin-bottom: 20px; padding: 8px 0; line-height: 0;"
+          >
+            <img
+              src="img/hgacbuy/HGACBuy-Logo-Primary.png"
+              alt="HGACBuy Cooperative Purchasing Program"
+              style="width: 160px; height: auto; display: block;"
+            >
+          </a>
+        <div class="vehicle-divider"></div>
+        <span class="vehicle-badge">Active — Contract AI05-26</span>
+        <p class="vehicle-contract">AI Consulting Services</p>
+        <p class="vehicle-desc">VeAssis LLC is an awarded supplier under HGACBuy Contract AI05-26 for AI Consulting Services. The Houston-Galveston Area Council Cooperative Purchasing Program is a nationwide cooperative available to eligible member agencies across all 50 states. HGACBuy member agencies can procure VeAssis services by issuing a Purchase Order directly -- no competitive bid or separate RFP required. The competitive procurement process was completed by H-GAC.<br><br>Contract Start: May 1, 2026 &nbsp;|&nbsp; Four-Year Term</p>
+        <a href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525" target="_blank" class="btn-vehicle">Visit HGACBuy</a>
+      </div>
+
+      <!-- DIR — Future -->
+      <div class="vehicle-card future">
+        <div class="vehicle-tag future-tag">DIR</div>
+        <div class="vehicle-divider future-div"></div>
+        <span class="vehicle-badge future-badge">Coming Soon</span>
+        <p class="vehicle-contract" style="color:#aaa;">Texas DIR Contract</p>
+        <p class="vehicle-desc" style="color:#aaa;">The Texas Department of Information Resources cooperative contract program provides IT products and services to Texas state agencies, higher education institutions, and local governments. VeAssis is pursuing DIR contract placement.</p>
+        <span class="btn-vehicle future-btn">Coming Soon</span>
+      </div>
+
+      <!-- GSA — Future -->
+      <div class="vehicle-card future">
+        <div class="vehicle-tag future-tag">GSA</div>
+        <div class="vehicle-divider future-div"></div>
+        <span class="vehicle-badge future-badge">Coming Soon</span>
+        <p class="vehicle-contract" style="color:#aaa;">GSA Multiple Award Schedule</p>
+        <p class="vehicle-desc" style="color:#aaa;">The GSA Multiple Award Schedule (MAS) provides federal agencies access to commercial products and services at pre-negotiated pricing. Available to federal, state, county, local, and city governments. VeAssis is pursuing GSA schedule placement.</p>
+        <span class="btn-vehicle future-btn">Coming Soon</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- HOW TO BUY                                                    -->
+<!-- ============================================================ -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="how-header">
+      <p class="section-label">Procurement Process</p>
+      <h2 class="section-heading">How to Engage VeAssis Through HGACBuy</h2>
+      <p class="section-sub">The HGACBuy cooperative purchasing process is designed to streamline procurement for eligible member agencies. VeAssis was competitively awarded through H-GAC's RFP process. HGACBuy member agencies can procure VeAssis services by issuing a Purchase Order directly -- no competitive bid or separate RFP required. The competitive procurement process was completed by H-GAC.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-title">Verify Membership</div>
+        <p class="step-desc">Confirm your agency is an HGACBuy member at hgacbuy.org. Membership is free and available to any political subdivision, school district, university, transit authority, airport, or non-profit in the United States. If your agency is not yet a member, registration takes minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-title">Contact VeAssis</div>
+        <p class="step-desc">Reach out to us directly to discuss your project scope, timeline, and requirements. We will provide a written proposal and pricing in alignment with Contract AI05-26 pricing and discounts. Reference HGACBuy Contract AI05-26 in all correspondence and purchase orders.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-title">Issue a Purchase Order</div>
+        <p class="step-desc">Issue your purchase order directly to VeAssis LLC referencing HGACBuy Contract AI05-26. H-GAC documentation is maintained and available for your agency's audit file. HGACBuy member agencies can procure VeAssis services by issuing a Purchase Order directly -- no competitive bid or separate RFP required. The competitive procurement process was completed by H-GAC. Work begins upon PO acceptance.</p>
+      </div>
+    </div>
+
+    <div class="how-callout">
+<p>
+  <strong>Contract Reference:</strong> HGACBuy Contract AI05-26 &nbsp;|&nbsp;
+  <strong>Vendor:</strong> VeAssis LLC &nbsp;|&nbsp;
+  <strong>UEI:</strong> M3V5YJJ62QL5 &nbsp;|&nbsp;
+  <strong>H-GAC Vendor Code:</strong> V00000988968<br>
+  Questions about the cooperative contract? Contact H-GAC at
+  <strong>3555 Timmons Lane, Suite 120, Houston, TX 77027</strong>
+  or visit
+  <a href="https://www.hgacbuy.org/products-and-services/view-product?productid=44525" target="_blank" class="btn-vehicle">HGACBuy</a>.
+</p>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--light-gray);padding:48px 32px;border-top:3px solid var(--gold);text-align:center;">
+  <div style="max-width:640px;margin:0 auto;">
+    <h3 style="font-family:'Lato',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:10px;">
+      Ready to get started? Talk to our AI intake specialist.
+    </h3>
+    <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">
+      Tell us about your agency or organization and we will identify the right VeAssis service to begin with. Available under HGACBuy Contract AI05-26 &mdash; no competitive bid required.
+    </p>
+    <a href="services.html#intake-chat" style="display:inline-block;background:var(--navy);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 36px;text-decoration:none;margin-right:16px;">
+      Start Your Free Assessment
+    </a>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="display:inline-block;border:2px solid var(--navy);color:var(--navy);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:12px 36px;text-decoration:none;">
+      Schedule a Consultation
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- AVAILABLE SERVICES                                            -->
+<!-- ============================================================ -->
+<section class="services-section">
+  <div class="services-inner">
+    <p class="section-label">HGACBuy Contract AI05-26</p>
+    <h2 class="section-heading" style="font-family:'Lato',sans-serif;font-size:28px;font-weight:700;color:var(--navy);margin-bottom:10px;">Services Available Under Contract</h2>
+    <p class="section-sub">The following service categories are available to HGACBuy member agencies under Contract AI05-26. All pricing reflects discounts specified in the Response Pricing Form on file with H-GAC.</p>
+
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 01</div>
+        <div class="svc-title">AI &amp; Business Intelligence Consulting Services</div>
+        <p class="svc-desc">AI implementation strategy, BI platform design, data analytics roadmapping, and digital transformation planning for government agencies.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 02</div>
+        <div class="svc-title">Data Engineering &amp; Pipeline Development</div>
+        <p class="svc-desc">Data architecture design, ETL pipeline development, data lake and warehouse buildout, and analytics infrastructure for government data environments.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 03</div>
+        <div class="svc-title">Dashboard Development &amp; BI Visualization</div>
+        <p class="svc-desc">Business intelligence dashboards and data visualization solutions that transform government data into actionable insight for decision makers.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 04</div>
+        <div class="svc-title">Platform Administration &amp; Support</div>
+        <p class="svc-desc">Comprehensive management of Azure, AWS, on-premises, and hybrid AI platforms — including monitoring, patching, optimization, and tiered incident response.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 05</div>
+        <div class="svc-title">Managed Services with SLA</div>
+        <p class="svc-desc">Ongoing monthly managed services with defined Service Level Agreements. Basic, Professional, and Enterprise tiers with predictable annual pricing and priority support.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 06</div>
+        <div class="svc-title">Training &amp; Knowledge Transfer</div>
+        <p class="svc-desc">AI literacy programs, hands-on workshops, train-the-trainer engagements, and custom curriculum development to build in-house AI capability across agency teams.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 07</div>
+        <div class="svc-title">Governance &amp; Compliance Consulting</div>
+        <p class="svc-desc">AI governance frameworks, responsible AI policies, regulatory compliance, and risk management programs for government AI adoption and procurement.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 08</div>
+        <div class="svc-title">Cloud Architecture &amp; Migration</div>
+        <p class="svc-desc">Cloud readiness assessments, architecture design, and workload migration to Azure and AWS — optimized for government compliance requirements and cost efficiency.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 09</div>
+        <div class="svc-title">Custom Software Development</div>
+        <p class="svc-desc">Custom AI-powered application development, agent architecture, and full-stack solutions designed for specific agency workflows and integration requirements.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 10</div>
+        <div class="svc-title">Security Testing</div>
+        <p class="svc-desc">Security assessments, vulnerability analysis, and compliance reviews for government AI and data systems in alignment with applicable standards and frameworks.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 11</div>
+        <div class="svc-title">AI Model Development</div>
+        <p class="svc-desc">Custom AI model design, development, fine-tuning, and deployment — including RAG agent architecture, LLM integration, and production inference pipeline buildout.</p>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-num">Service Category 12</div>
+        <div class="svc-title">DBE Support Services</div>
+        <p class="svc-desc">Disadvantaged Business Enterprise compliance, supplier diversity program management, good-faith effort documentation, and DBE subcontractor placement support.</p>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;">
+      <a href="services.html" style="display:inline-block;color:var(--navy);border:2px solid var(--navy);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:13px 32px;text-decoration:none;transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='var(--navy)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--navy)'">View Full Services Catalog</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CERTIFICATIONS CALLOUT                                        -->
+<!-- ============================================================ -->
+<section class="cert-callout">
+  <div class="cert-callout-inner">
+    <div class="cert-text">
+      <p class="section-label">Supplier Diversity</p>
+      <h2 class="section-heading">Certified Diverse Supplier</h2>
+      <p class="section-sub">VeAssis holds six active diversity certifications, making us one of the most comprehensively certified AI consulting firms available through the HGACBuy cooperative. Agencies with diversity spend requirements and DBE participation goals benefit directly from engaging VeAssis.</p>
+      <div class="cert-badges">
+        <span class="cert-badge">DBE</span>
+        <span class="cert-badge">HUB</span>
+        <span class="cert-badge">WBE</span>
+        <span class="cert-badge">MBE</span>
+        <span class="cert-badge">WOSB</span>
+        <span class="cert-badge">ACDBE</span>
+      </div>
+    </div>
+    <div>
+      <img src="img/cert1.png" alt="Certified Business Owner" style="height:80px;width:auto;object-fit:contain;display:block;margin-bottom:12px;">
+      <img src="img/cert4.png" alt="HUB Certified" style="height:80px;width:auto;object-fit:contain;display:block;margin-bottom:12px;">
+      <img src="img/cert5.png" alt="DBE Certified" style="height:80px;width:auto;object-fit:contain;display:block;">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CTA                                                           -->
+<!-- ============================================================ -->
+<section class="cta-section">
+  <h2>Ready to Engage VeAssis Through HGACBuy?</h2>
+  <p>Contact us to discuss your agency's AI consulting needs. We will provide a scope-aligned proposal referencing Contract AI05-26. HGACBuy member agencies can procure VeAssis services by issuing a Purchase Order directly -- no competitive bid or separate RFP required. The competitive procurement process was completed by H-GAC.</p>
+  <div class="cta-btns">
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-gold">Schedule a Consultation</a>
+    <a href="contact.html" class="btn-outline-white">Contact Us</a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="footer">
+  <div class="footer-top">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="capabilities.html">Capability Statement</a></li>
+      <li><a href="diversity-certifications.html">Diversity Certifications</a></li>
+      <li><a href="professional-certifications.html">Professional Certifications</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="company-presentation.html">Company Presentation</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gov-contracts.html">Gov Contracts</a></li>
+      <li><a href="crowd-investing.html">Crowd Investing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com/company/16261651/" target="_blank"><img src="img/icon-linkedin.png" alt="LinkedIn"></a>
+      <a href="https://www.facebook.com/profile.php?id=61558924111562" target="_blank"><img src="img/icon-facebook.png" alt="Facebook"></a>
+      <a href="https://www.veassis.com/blog" target="_blank"><img src="img/icon-blog.png" alt="Blog"></a>
+    </div>
+  </div>
+  <div class="footer-bottom" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+    <p style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;max-width:900px;">Eligibility for HGACBuy cooperative purchasing is subject to each agency's own procurement policies. Contact VeAssis to confirm eligibility before issuing a purchase order.</p>
+    <p>&copy; 2026 VeAssis, LLC. All rights reserved. &nbsp;|&nbsp; Microsoft AI Cloud Partner Program Member &nbsp;|&nbsp; MPN ID: 7096766</p>
+    <p style="font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 900px;">HGACBuy is a cooperative purchasing program administered by the Houston-Galveston Area Council. Use of the HGACBuy logo and contract reference on this page is solely for identification of VeAssis LLC's awarded contract (AI05-26) and does not imply endorsement by HGACBuy or H-GAC beyond the scope of that awarded contract.</p>
+    <a href="#" class="footer-login">Client Log In</a>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+  dropdownParents.forEach(function(li) {
+    var trigger = li.querySelector('a, span');
+    trigger.addEventListener('click', function(e) {
+      if (window.getComputedStyle(hamburger).display === 'none') return;
+      if (li.classList.contains('dropdown-open')) {
+        li.classList.remove('dropdown-open'); e.preventDefault();
+      } else {
+        dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+        li.classList.add('dropdown-open'); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      navLinks.classList.remove('open');
+      dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+    }
+  });
+})();
+</script>
+<a href="services.html#intake-chat" class="intake-float">
+  <span class="intake-float-dot"></span>
+  Start Free Assessment
+</a>
+</body>
+</html>

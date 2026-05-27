@@ -40,15 +40,36 @@
     .footer-bottom { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; flex-wrap: wrap; gap: 12px; }
     .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
-    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
-    @media (max-width: 768px) {
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
     }
+    @media (max-width: 768px) {
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) { html { font-size: 100%; } }
   </style>
   <title>Technical Consulting & Engineering – VeAssis</title>
   <style>
@@ -96,6 +117,15 @@
     .cta-strip { background: var(--light-gray); padding: 48px 32px; text-align: center; margin-bottom: 48px; }
     .cta-strip h2 { font-family: 'Lato', sans-serif; font-size: 26px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
     .cta-strip p { font-size: 14px; color: var(--text-mid); margin-bottom: 28px; }
+    @media (max-width: 768px) {
+      .plan-hero { padding: 40px 16px; }
+      .plan-hero h1 { font-size: 26px; }
+      .plan-price-display .amount { font-size: 48px; }
+      .plan-content { padding: 40px 16px; }
+      .compare-box { padding: 32px 20px; }
+      .cta-strip { padding: 32px 16px; }
+      .btn-enroll, .btn-enroll-outline { padding: 14px 28px; font-size: 13px; display: block; margin: 6px auto; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -120,7 +150,7 @@
       </li>
       <li class="has-dropdown"><a href="services.html" class="active">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
+          <a href="services.html">AI Consulting Services</a>
           <a href="#">Get DBE Sub List</a>
           <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
           <a href="#">DBE Pre-Award Service</a>
@@ -139,103 +169,15 @@
     <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
   </div>
 </header>
-<section class="plan-hero">
-  <div class="plan-badge">20 Hours/Month</div>
-  <h1>Technical Consulting & Engineering</h1>
-  <p class="tagline">20 hours of specialized technical consulting, strategy, and innovation tailored to your organization's unique needs.</p>
-  <div class="plan-price-display">
-    <span class="amount">$7,499</span>
-    <span class="period">/ month</span>
-  </div>
-  <div class="plan-onboard">Call for pricing details</div>
-  <div>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-enroll">Get Started Now</a>
-    <a href="contact.html" class="btn-enroll-outline">Ask a Question</a>
-  </div>
-  <div class="plan-validity">Valid for 3 months</div>
+<section class="page-hero" style="background: var(--navy); color: var(--white); padding: 64px 32px; text-align: center;">
+  <h1>SERVICE PACKAGES</h1>
+  <div class="gold-divider" style="width: 60px; height: 3px; background: var(--gold); margin: 16px auto 0;"></div>
+  <p>Our services are now delivered through HGACBuy Contract AI05-26</p>
 </section>
-
-<div class="plan-content">
-
-  <h2 class="includes-header">What's Included</h2>
-  <div class="features-list">
-    <div class="feature-item">
-      <h3>Technical Strategy Consulting</h3>
-      <p>Expert guidance on technology decisions, architecture, and strategic planning for your business.</p>
-    </div>
-    <div class="feature-item">
-      <h3>Engineering Support</h3>
-      <p>Hands-on technical support, code review, and engineering best practices.</p>
-    </div>
-    <div class="feature-item">
-      <h3>IT Systems Planning</h3>
-      <p>Assessment, design, and planning of IT infrastructure to support your operations.</p>
-    </div>
-    <div class="feature-item">
-      <h3>Innovation Roadmapping</h3>
-      <p>Structured planning to identify and implement innovative solutions that drive growth.</p>
-    </div>
-    <div class="feature-item">
-      <h3>Custom Scope</h3>
-      <p>Every engagement is tailored — contact us to discuss your specific needs and receive a custom quote.</p>
-    </div>
-  </div>
-
-  <div class="compare-box">
-    <h3>Compare All Plans</h3>
-    <p>Not sure if this is the right plan for you? See how all four VeAssis packages stack up and choose the one that fits your business.</p>
-    <div class="plans-grid">
-      <a href="plan-enterprise.html" class="plan-card-mini">
-        <div class="mini-name">Enterprise Package</div>
-        <div class="mini-price">$599<span style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.5)">/mo</span></div>
-      </a>
-      <a href="plan-startup.html" class="plan-card-mini">
-        <div class="mini-name">Startup Package</div>
-        <div class="mini-price">$1,279<span style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.5)">/mo</span></div>
-      </a>
-      <a href="plan-small-business.html" class="plan-card-mini">
-        <div class="mini-name">Small Business Package</div>
-        <div class="mini-price">$2,399<span style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.5)">/mo</span></div>
-      </a>
-      <a href="plan-technical.html" class="plan-card-mini current">
-        <div class="mini-name">Technical Consulting</div>
-        <div class="mini-price">$7,499<span style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.5)">/mo</span></div>
-      </a>
-    </div>
-    <a href="services.html" style="display:inline-block;border:2px solid rgba(255,255,255,0.5);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:12px 28px;text-decoration:none;">View All Services</a>
-  </div>
-
-  <div class="faq">
-    <h2>Frequently Asked Questions</h2>
-    <details class="faq-item">
-      <summary>How does the onboarding process work?</summary>
-      <p>Once you select your plan and complete payment, our team will schedule an onboarding call to understand your specific needs, tools, and workflows. We'll set up all necessary access and begin support within 3–5 business days.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What does "Valid for 3 months" mean?</summary>
-      <p>Your plan is structured as a 3-month engagement, giving both you and our team time to build an effective working relationship. After 3 months, you can renew, upgrade, or adjust your plan based on your evolving needs.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can I upgrade my plan later?</summary>
-      <p>Absolutely. You can upgrade to a higher-tier package at any time. Our team will prorate your current plan and apply the credit toward your upgraded package.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What hours are your team available?</summary>
-      <p>Our virtual assistants are available Monday through Friday, 9:00 AM – 5:00 PM CST. For urgent matters, we offer priority response options — contact us for details.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Is the onboarding fee a one-time charge?</summary>
-      <p>Yes. The onboarding and setup fee is charged only once at the start of your engagement to cover initial account setup, tool access configuration, and your first strategy call.</p>
-    </details>
-  </div>
-
-  <div class="cta-strip">
-    <h2>Ready to Get Started?</h2>
-    <p>Join hundreds of entrepreneurs and small businesses who trust VeAssis to handle their administrative needs.</p>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="display:inline-block;background:var(--navy);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 48px;text-decoration:none;margin-right:12px;">Get Started – $7,499/mo</a>
-    <a href="contact.html" style="display:inline-block;border:2px solid var(--navy);color:var(--navy);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 48px;text-decoration:none;">Contact Us First</a>
-  </div>
-
+<div class="page-content" style="text-align:center;padding:80px 32px;max-width:1100px;margin:0 auto;">
+  <p style="font-size:16px;color:var(--text-mid);max-width:620px;margin:0 auto 32px;line-height:1.8;">VeAssis now delivers AI consulting services to government agencies, universities, and non-profits through HGACBuy Contract AI05-26. Please visit our Services page to learn more or schedule a consultation.</p>
+  <a href="services.html" style="display:inline-block;background:var(--navy);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 40px;text-decoration:none;margin-right:16px;">View Services</a>
+  <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" style="display:inline-block;border:2px solid var(--navy);color:var(--navy);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 40px;text-decoration:none;">Schedule a Consultation</a>
 </div>
 <footer class="footer">
   <div class="footer-top">
@@ -258,8 +200,29 @@
   </div>
 </footer>
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-  if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+(function() {
+  var hamburger = document.getElementById('hamburger');
+  var navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+  dropdownParents.forEach(function(li) {
+    var trigger = li.querySelector('a, span');
+    trigger.addEventListener('click', function(e) {
+      if (window.getComputedStyle(hamburger).display === 'none') return;
+      if (li.classList.contains('dropdown-open')) {
+        li.classList.remove('dropdown-open'); e.preventDefault();
+      } else {
+        dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+        li.classList.add('dropdown-open'); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+      navLinks.classList.remove('open');
+      dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+    }
+  });
+})();
 </script>
 </body></html>

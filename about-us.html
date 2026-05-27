@@ -46,18 +46,94 @@
     .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.5); }
     .footer-login { font-size: 12px; color: rgba(255,255,255,0.7); text-decoration: none; font-family: 'Lato', sans-serif; }
     .footer-login:hover { color: var(--white); }
-    @media (max-width: 1100px) { .nav-links > li > a, .nav-links > li > span { padding: 24px 10px; font-size: 11px; } }
-    @media (max-width: 768px) {
+    @media (max-width: 1280px) {
+      /* ── NAV: tablet + mobile hamburger ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 110px; left: 0; right: 0; background: var(--navy-dark); padding: 16px 0; border-top: 2px solid var(--gold); }
-      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; }
-      .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
-      .hamburger { display: flex; }
-      .navbar-inner { position: relative; }
-      .page-hero h1 { font-size: 26px; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+    }
+    @media (max-width: 768px) {
+      /* ── NAV ── */
+      .navbar-inner { position: relative; height: 72px; padding: 0 16px; }
+      .logo-wrap img { height: 52px; }
+      .btn-consult { display: none; }
+      .hamburger { display: flex; width: 44px; height: 44px; padding: 10px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 8px 0 16px; border-top: 2px solid var(--gold); z-index: 999; max-height: calc(100vh - 72px); overflow-y: auto; }
+      .nav-links > li > a, .nav-links > li > span { padding: 14px 24px; font-size: 13px; }
+      .dropdown-menu { position: static; display: none; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 24px; }
+      .nav-links > li.dropdown-open > .dropdown-menu { display: block; }
+      /* ── PAGE HERO ── */
+      .page-hero { padding: 40px 16px; }
+      .page-hero h1 { font-size: 24px; }
+      /* ── CONTENT ── */
+      .page-content { padding: 40px 16px; }
+      /* ── FOOTER ── */
+      .footer { padding: 32px 16px 20px; }
+      .footer-nav li:not(:last-child)::after { display: none; }
+      .footer-nav { gap: 4px; }
+      .footer-nav li { width: 100%; }
+      .footer-nav a { display: block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 480px) {
+      html { font-size: 100%; }
     }
   </style>
 <style>.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}@media(max-width:768px){.contact-grid{grid-template-columns:1fr;}}input,textarea,select{width:100%;padding:12px 16px;border:1px solid #ddd;font-family:"Open Sans",sans-serif;font-size:14px;margin-bottom:16px;outline:none;transition:border-color 0.2s;}input:focus,textarea:focus{border-color:var(--navy);}textarea{height:140px;resize:vertical;}label{display:block;font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--navy);margin-bottom:6px;font-family:"Lato",sans-serif;}.form-submit{background:var(--navy);color:var(--white);border:none;padding:14px 40px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:"Lato",sans-serif;transition:background 0.2s;}.form-submit:hover{background:var(--navy-mid);}</style>
+<style>
+  html {
+    font-size: 112.5%; /* scales all rem-based fonts up ~12.5% */
+  }
+  body {
+    font-size: 1rem;
+  }
+  /* ── MOBILE: override inline-styled grids ── */
+  @media (max-width: 768px) {
+    /* Story section: 2-col → 1-col */
+    .page-content [style*="grid-template-columns:1fr 1fr"],
+    .page-content [style*="grid-template-columns: 1fr 1fr"] {
+      display: block !important;
+    }
+    /* Core values: 3-col → 1-col */
+    .page-content [style*="grid-template-columns:repeat(3,1fr)"],
+    .page-content [style*="grid-template-columns: repeat(3, 1fr)"] {
+      display: block !important;
+    }
+    /* Spacing between stacked blocks */
+    .page-content [style*="grid-template-columns"] > div {
+      margin-bottom: 24px;
+    }
+    /* Reduce large paddings on mobile */
+    .page-content [style*="padding:48px"],
+    .page-content [style*="padding: 48px"] {
+      padding: 24px 16px !important;
+    }
+    .page-content [style*="padding:40px"],
+    .page-content [style*="padding: 40px"] {
+      padding: 24px 16px !important;
+    }
+    /* Reduce large margins */
+    .page-content [style*="margin-bottom:56px"],
+    .page-content [style*="margin-bottom: 56px"] {
+      margin-bottom: 32px !important;
+    }
+    .page-content [style*="margin-bottom:48px"],
+    .page-content [style*="margin-bottom: 48px"] {
+      margin-bottom: 28px !important;
+    }
+    .page-content [style*="margin-bottom:40px"],
+    .page-content [style*="margin-bottom: 40px"] {
+      margin-bottom: 24px !important;
+    }
+  }
+</style>
 </head>
 <body>
 <header class="navbar">
@@ -81,7 +157,7 @@
       </li>
       <li class="has-dropdown"><a href="services.html">Services</a>
         <div class="dropdown-menu">
-          <a href="book-online.html">Book Individual Services</a>
+          <a href="services.html">AI Consulting Services</a>
           <a href="#">Get DBE Sub List</a>
           <a href="#">DBE Compliance-as-a-Service (CaaS)</a>
           <a href="#">DBE Pre-Award Service</a>
@@ -97,14 +173,14 @@
       </li>
       <li><a href="blog.html">Blog</a></li>
     </ul>
-    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Request a Consultation</a>
+    <a href="https://calendar.app.google/6gKhp9V9e21rpxAQ7" target="_blank" class="btn-consult">Schedule a Consultation</a>
   </div>
 </header>
 
 <section class="page-hero">
   <h1>ABOUT US</h1>
   <div class="gold-divider"></div>
-  <p>25+ years of experience empowering businesses through expert administrative support</p>
+  <p>Award-winning AI consulting firm serving government through HGACBuy Contract AI05-26</p>
 </section>
 
 <div class="page-content">
@@ -112,17 +188,18 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:56px;">
       <div>
         <h2 style="font-family:'Lato',sans-serif;font-size:26px;font-weight:700;color:var(--navy);margin-bottom:20px;">Our Story</h2>
-        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">VeAssis LLC, founded by Stephanie Lane, is a leader in virtual executive administrative services. At VeAssis LLC, we combine 25+ years of expertise with cutting-edge technology to deliver tailored business solutions for modern organizations.</p>
-        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Specializing in administrative support, strategic consulting, and agile staffing, we help you streamline operations, manage projects, and enhance client relations, all with scalable, precision-driven support.</p>
-        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;">Partner with us to transform efficiency into excellence.</p>
+        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">VeAssis LLC is an AI consulting firm founded by Stephanie Lane, CEO, and led by Douglas Lane, CTO and Managing Director. We are pursuing HGACBuy Contract AI05-26 for AI Consulting Services (expected to be valid May 2026), which will give government agencies, universities, municipalities, and non-profits across the nation direct access to our services without a separate procurement process.</p>
+        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Specializing in AI system design, data modeling, governance, and training, our team brings Fortune 500 executive leadership (25+ years at Dell Technologies and 35+ years at Intel Corporation) to government AI adoption challenges. VeAssis operates production AI systems including GrantsMatch.ai, ScopeBase.ai, and BuzzStrike.co, and is an NVIDIA Inception Program member.</p>
+        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;">Partner with us to accelerate your agency's AI journey: responsibly, securely, and effectively.</p>
+        <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-top:16px;">VeAssis LLC is enrolled in the AWS Partner Network (APN) Services Path.</p>
       </div>
       <div style="background:var(--navy);padding:40px;color:var(--white);text-align:center;">
         <div style="font-size:48px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;">25+</div>
         <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:32px;text-transform:uppercase;letter-spacing:0.08em;">Years of Experience</div>
-        <div style="font-size:36px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;">MBE · WBE</div>
-        <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:32px;text-transform:uppercase;letter-spacing:0.06em;">Certified Enterprise</div>
-        <div style="font-size:36px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;">DBE · SBE</div>
-        <div style="font-size:14px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.06em;">Certified</div>
+        <div style="font-size:36px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;">DBE · HUB · WBE</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:32px;text-transform:uppercase;letter-spacing:0.06em;">MBE · ACDBE</div>
+        <div style="font-size:36px;font-weight:900;color:var(--gold);font-family:'Lato',sans-serif;">HGACBuy</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.06em;">AI05-26 Contract Awarded</div>
       </div>
     </div>
 
@@ -153,6 +230,20 @@
       </div>
     </div>
 
+    <div style="background:var(--light-gray);padding:40px;margin-bottom:40px;">
+      <h2 style="font-family:'Lato',sans-serif;font-size:22px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:32px;">Leadership</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Stephanie Lane, CEO</h3>
+          <p style="font-size:13px;color:var(--text-mid);line-height:1.8;">25+ years of Fortune 500 executive experience at Dell Technologies. Leads VeAssis business operations, client relations, and strategic growth. Certified: DBE, HUB, WBE, MBE, ACDBE.</p>
+        </div>
+        <div>
+          <h3 style="font-family:'Lato',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;">Douglas Lane, CTO &amp; Managing Director</h3>
+          <p style="font-size:13px;color:var(--text-mid);line-height:1.8;">35+ years of engineering leadership at Intel Corporation. Leads AI system architecture, technology strategy, and solution delivery. Post Graduate Program in Artificial Intelligence for Leaders (McCombs School of Business, The University of Texas at Austin (February 2024)). NVIDIA Inception Program member.</p>
+        </div>
+      </div>
+    </div>
+
     <div style="text-align:center;">
       <a href="contact.html" style="display:inline-block;background:var(--navy);color:var(--white);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:16px 40px;text-decoration:none;margin-right:16px;">Contact Us</a>
       <a href="capabilities.html" style="display:inline-block;border:2px solid var(--navy);color:var(--navy);font-family:'Lato',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:14px 40px;text-decoration:none;">View Capability Statement</a>
@@ -174,14 +265,35 @@
     </ul>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2023 VeAssis, LLC. All rights reserved.</p>
+    <p>&copy; 2026 VeAssis, LLC. All rights reserved.</p>
     <a href="#" class="footer-login">Client Log In</a>
   </div>
 </footer>
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-  if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  (function() {
+    var hamburger = document.getElementById('hamburger');
+    var navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+    var dropdownParents = navLinks.querySelectorAll('.has-dropdown');
+    dropdownParents.forEach(function(li) {
+      var trigger = li.querySelector('a, span');
+      trigger.addEventListener('click', function(e) {
+        if (window.getComputedStyle(hamburger).display === 'none') return;
+        if (li.classList.contains('dropdown-open')) {
+          li.classList.remove('dropdown-open'); e.preventDefault();
+        } else {
+          dropdownParents.forEach(function(o) { o.classList.remove('dropdown-open'); });
+          li.classList.add('dropdown-open'); e.preventDefault();
+        }
+      });
+    });
+    document.addEventListener('click', function(e) {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        navLinks.classList.remove('open');
+        dropdownParents.forEach(function(li) { li.classList.remove('dropdown-open'); });
+      }
+    });
+  })();
 </script>
 </body>
 </html>
